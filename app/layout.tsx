@@ -123,7 +123,6 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/brand-assets/app-icon/favicons/favicon-32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/brand-assets/app-icon/favicons/favicon-16.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="min-h-full flex flex-col bg-taam-near-black text-white">
         <ContactFormProvider>

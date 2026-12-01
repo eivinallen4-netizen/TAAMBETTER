@@ -19,7 +19,12 @@ export function headingId(s: string): string {
 }
 
 function safeHref(url: string): string | null {
-  const u = url.trim();
+  // Posts written before /insights became /blog still link to /insights/…, which 308s. Point those (and
+  // absolute links to our own site) straight at the live URL, so Google never meets a redirect in a post.
+  const u = url
+    .trim()
+    .replace(/^https?:\/\/(www\.)?taammarketing\.com(?=\/|$)/i, '')
+    .replace(/^\/insights(?=\/|$)/, '/blog') || '/';
   if (/^(https?:\/\/|mailto:|tel:)/i.test(u) || /^\/(?!\/)/.test(u) || u.startsWith('#')) return u;
   return null;
 }

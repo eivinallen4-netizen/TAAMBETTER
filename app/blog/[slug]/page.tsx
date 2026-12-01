@@ -5,6 +5,7 @@ import Arrow from '@/components/editorial/Arrow';
 import InsightArticle, { defaultSchema, jsonLdHtml } from '@/components/insights/InsightArticle';
 import { SITE_URL } from '@/lib/site-url';
 import { getPublishedPage, publishedPages } from '../data';
+import MorePosts from '../components/MorePosts';
 
 // A published SEO page. Rendered on first visit and cached; publishing, editing or unpublishing in
 // /admin/pages (or over MCP) revalidates it (lib/pages/store.ts).
@@ -59,6 +60,7 @@ export default async function InsightPage({ params }: Props) {
           </ContactCTA>
         }
       />
+      <MorePosts currentSlug={page.slug} />
     </>
   );
 }

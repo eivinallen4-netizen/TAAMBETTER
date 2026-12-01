@@ -8,9 +8,9 @@ import { LOCAL_POSTS } from './blog/local-posts';
 
 const baseUrl = SITE_URL;
 
-// Blog posts published from /admin/pages (or over MCP) come from the database; publishing or unpublishing one
-// revalidates this. The hourly revalidate is a safety net, e.g. when the build couldn't reach the database.
-export const revalidate = 3600;
+// Blog posts published from /admin/pages (or over MCP) come from the database. Built on every request: the
+// cached (ISR) version stopped refreshing and left 22 live posts out of the sitemap, so Google never queued them.
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await publishedPages();
@@ -19,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const projectUrls = publishedProjects.map((project) => ({
     url: `${baseUrl}/work/${project.id}`,
-    lastModified: new Date().toISOString(),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
@@ -27,49 +26,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: baseUrl,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'weekly' as const,
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/work`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
     {
       url: `${baseUrl}/tools`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.9,
     },
     {
       url: `${baseUrl}/score`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/free-video-offer`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/careers`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     },
@@ -87,13 +78,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...CAREER_ROLES.map((role) => ({
       url: `${baseUrl}/careers/${role.slug}`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
     ...FREE_TOOLS.map((tool) => ({
       url: `${baseUrl}/tools/${tool.slug}`,
-      lastModified: new Date().toISOString(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
