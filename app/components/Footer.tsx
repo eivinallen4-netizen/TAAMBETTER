@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import siteContent from '../content/siteContent.json';
 import { LEGAL } from '../lib/legal';
+import { SERVICE_PAGES } from '../lib/service-pages';
+import { BUSINESS } from '@/lib/business';
 import ContactCTA from './ContactCTA';
 import Logo from '@/components/editorial/Logo';
 import Arrow from '@/components/editorial/Arrow';
@@ -35,12 +37,17 @@ export default function Footer() {
             <p className="eyebrow mb-5 text-[color:var(--tone-muted)]">Site</p>
             <ul className="space-y-2 font-semibold">
               <li><Link href="/" className="link-line">Home</Link></li>
+              <li><Link href="/services" className="link-line">Services</Link></li>
+              {SERVICE_PAGES.map((s) => (
+                <li key={s.slug}><Link href={`/services/${s.slug}`} className="link-line">{s.name}</Link></li>
+              ))}
               <li><Link href="/work" className="link-line">Work</Link></li>
               <li><Link href="/about" className="link-line">About</Link></li>
               <li><Link href="/tools" className="link-line">Free tools</Link></li>
               <li><Link href="/free-video-offer" className="link-line">Free video</Link></li>
               <li><Link href="/blog" className="link-line">Blog</Link></li>
               <li><Link href="/careers" className="link-line">Careers</Link></li>
+              <li><Link href="/contact" className="link-line">Contact</Link></li>
               <li><Link href="/blog/dont-let-your-agency-hold-you-back" className="link-line">Is your agency holding you back?</Link></li>
             </ul>
           </div>
@@ -61,8 +68,9 @@ export default function Footer() {
           <div className="col-span-12 md:col-span-4 lg:col-span-2">
             <p className="eyebrow mb-5 text-[color:var(--tone-muted)]">Contact</p>
             <ul className="space-y-2 font-semibold">
-              <li><a href={`mailto:${content.contact.email}`} className="link-line break-all">{content.contact.email}</a></li>
-              <li><a href={`tel:${content.contact.phone.replace(/[^+\d]/g, '')}`} className="link-line">{content.contact.phone}</a></li>
+              <li>{BUSINESS.name}</li>
+              <li><a href={BUSINESS.phoneHref} className="link-line">{BUSINESS.phone}</a></li>
+              <li><a href={`mailto:${BUSINESS.email}`} className="link-line break-all">{BUSINESS.email}</a></li>
               <li>{content.contact.address}</li>
             </ul>
           </div>

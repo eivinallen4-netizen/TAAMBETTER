@@ -143,16 +143,17 @@ export default function HomeHero({
       {/* Extra bottom room: the tilted ribbon below overlaps this section's last ~5rem. */}
       <div className="gutter flex min-h-svh flex-col pt-28 md:pt-32 pb-20 md:pb-28">
         <div className="enter-fade flex items-baseline justify-between gap-6" style={d(0.05)}>
-          <p className="eyebrow">{eyebrow}</p>
+          {/* The page heading: it says what we do and where. The big promise below keeps its look as the next heading down. */}
+          <h1 className="eyebrow">{eyebrow}</h1>
           <p className="eyebrow hidden sm:block">{eyebrowRight}</p>
         </div>
 
         <div className="my-auto grid grid-cols-12 items-center gap-x-6 lg:gap-x-14 gap-y-12 py-10 md:py-12 lg:py-8">
           {/* The promise and the ask. */}
           <div className="col-span-12 lg:col-span-7">
-            <h1 className="display hero-type" aria-label={lines.join(' ')}>
+            <h2 className="display hero-type" aria-label={lines.join(' ')}>
               {lines.map(renderLine)}
-            </h1>
+            </h2>
             <p
               className="enter-fade mt-8 md:mt-10 max-w-xl font-medium leading-relaxed text-[0.98rem] md:text-[1.1rem]"
               style={d(T.rest)}

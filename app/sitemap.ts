@@ -5,6 +5,7 @@ import { CAREER_ROLES } from './lib/careers';
 import { SITE_URL } from '@/lib/site-url';
 import { publishedPages } from './blog/data';
 import { LOCAL_POSTS } from './blog/local-posts';
+import { SERVICE_PAGES } from './lib/service-pages';
 
 const baseUrl = SITE_URL;
 
@@ -28,6 +29,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: baseUrl,
       changeFrequency: 'weekly' as const,
       priority: 1,
+    },
+    {
+      url: `${baseUrl}/services`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    ...SERVICE_PAGES.map((service) => ({
+      url: `${baseUrl}/services/${service.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
+    {
+      url: `${baseUrl}/contact`,
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/about`,

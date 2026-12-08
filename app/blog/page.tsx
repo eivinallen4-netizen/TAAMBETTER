@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/sections/PageHero';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbSchema } from '@/lib/business';
 import Section from '@/components/editorial/Section';
 import { ArticleCard } from './components/ArticleCard';
 import { BLOG_BASE_PATH, SITE_URL } from './constants';
@@ -27,6 +29,7 @@ export default async function BlogIndexPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: 'Blog', path: '/blog' }])} />
       <PageHero
         eyebrow="Blog"
         title={'Better\nmarketing,\nwritten down.'}

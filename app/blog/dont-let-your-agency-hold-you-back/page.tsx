@@ -8,6 +8,7 @@ import Section from '@/components/editorial/Section';
 import Arrow from '@/components/editorial/Arrow';
 import Tower from '../Tower';
 import Street from '../Street';
+import ServiceLinks from '@/components/seo/ServiceLinks';
 import { SITE_URL } from '@/lib/site-url';
 
 const url = `${SITE_URL}/blog/dont-let-your-agency-hold-you-back`;
@@ -343,6 +344,7 @@ export default function DontLetYourAgencyHoldYouBack() {
                   Let&apos;s talk <Arrow />
                 </ContactCTA>
               </div>
+              <ServiceLinks topic="agency social media" />
 
               <p className="border-t-2 rule pt-8 mt-16 text-base text-[color:var(--tone-muted)]">
                 <strong className="text-white">About TAAM.</strong> TAAM is a content marketing team in Las Vegas doing

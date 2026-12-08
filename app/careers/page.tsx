@@ -9,6 +9,8 @@ import { avantGuardCredit } from '@/components/editorial/ShortCredit';
 import Reveal from '@/components/editorial/Reveal';
 import Arrow from '@/components/editorial/Arrow';
 import { CAREER_ROLES } from '@/app/lib/careers';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbSchema } from '@/lib/business';
 
 export const metadata: Metadata = {
   title: 'Careers at TAAM | Senior Closer, Appointment Setter & Videographer',
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: 'Careers', path: '/careers' }])} />
       <PageHero
         eyebrow="Careers"
         title={'Join\nthe\nteam.'}

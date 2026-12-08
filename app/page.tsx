@@ -17,11 +17,12 @@ import StickyTalkBar from '@/components/sections/StickyTalkBar';
 import Arrow from '@/components/editorial/Arrow';
 import { SITE_URL } from '@/lib/site-url';
 
+// The layout template only applies to inner pages, so the homepage sets its full title: service, city, brand.
 export const metadata: Metadata = {
-  title: "TAAM | Better Marketing for the Best Businesses",
+  title: { absolute: "Video Marketing Agency in Las Vegas, NV | TAAM" },
   description: "30 videos a month, more customers. Planned, filmed, edited and posted by one Las Vegas team. First videos live within 14 days. Month to month, no contract.",
   openGraph: {
-    title: "TAAM | Better Marketing for the Best Businesses",
+    title: "Video Marketing Agency in Las Vegas, NV | TAAM",
     description: "30 videos a month, more customers. First videos live within 14 days. Month to month, no contract.",
     type: "website",
     images: [

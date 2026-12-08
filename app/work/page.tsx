@@ -4,6 +4,8 @@ import PageHero from '@/components/sections/PageHero';
 import CTASection from '@/components/sections/CTASection';
 import Section from '@/components/editorial/Section';
 import WorkGrid from './WorkGrid';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbSchema } from '@/lib/business';
 import { SITE_URL } from '@/lib/site-url';
 
 export const metadata: Metadata = {
@@ -21,6 +23,7 @@ export default function Work() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: 'Work', path: '/work' }])} />
       <PageHero eyebrow="Selected work" title={hero.title} outlineFrom={2} size="lg" subtitle={hero.subtitle} />
 
       <Section tone="ink" index="01" label="Case studies">

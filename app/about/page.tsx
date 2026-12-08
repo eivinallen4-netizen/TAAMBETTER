@@ -11,6 +11,8 @@ import MediaCard from '@/components/editorial/MediaCard';
 import Reveal from '@/components/editorial/Reveal';
 import { maintenanceAmericaCredit } from '@/components/editorial/ShortCredit';
 import Arrow from '@/components/editorial/Arrow';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbSchema } from '@/lib/business';
 import { SITE_URL } from '@/lib/site-url';
 
 export const metadata: Metadata = {
@@ -40,6 +42,7 @@ export default function About() {
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: 'About', path: '/about' }])} />
       <PageHero
         eyebrow="About TAAM"
         title={hero.title}

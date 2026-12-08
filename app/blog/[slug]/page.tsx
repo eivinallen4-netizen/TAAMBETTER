@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import ContactCTA from '@/app/components/ContactCTA';
 import Arrow from '@/components/editorial/Arrow';
 import InsightArticle, { defaultSchema, jsonLdHtml } from '@/components/insights/InsightArticle';
+import JsonLd from '@/components/seo/JsonLd';
+import ServiceLinks from '@/components/seo/ServiceLinks';
+import { breadcrumbSchema } from '@/lib/business';
 import { SITE_URL } from '@/lib/site-url';
 import { getPublishedPage, publishedPages } from '../data';
 import MorePosts from '../components/MorePosts';
@@ -48,6 +51,7 @@ export default async function InsightPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(schema) }} />
+      <JsonLd data={breadcrumbSchema([{ name: 'Blog', path: '/blog' }, { name: page.title, path: `/blog/${page.slug}` }])} />
       <InsightArticle
         title={page.title}
         lede={page.meta_description}
@@ -55,9 +59,12 @@ export default async function InsightPage({ params }: Props) {
         faq={page.faq}
         publishedAt={page.published_at}
         cta={
-          <ContactCTA className="btn btn-solid">
-            Let&apos;s talk <Arrow />
-          </ContactCTA>
+          <>
+            <ContactCTA className="btn btn-solid">
+              Let&apos;s talk <Arrow />
+            </ContactCTA>
+            <ServiceLinks topic={`${page.main_keyword} ${page.title}`} className="basis-full max-w-2xl" />
+          </>
         }
       />
       <MorePosts currentSlug={page.slug} />

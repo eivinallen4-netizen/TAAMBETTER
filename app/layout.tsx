@@ -7,6 +7,7 @@ import ContactFormProvider from "./components/ContactForm/ContactFormProvider";
 import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script";
 import { SITE_URL } from "@/lib/site-url";
+import { businessSchema } from "@/lib/business";
 
 // Static weight instances (not the variable font): their glyphs have no overlapping
 // contours, so outlined display type (-webkit-text-stroke) renders cleanly.
@@ -83,30 +84,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "TAAM",
-    url: baseUrl,
-    logo: `${baseUrl}/brand-assets/logos/TAAM_logo_orange_on_white.png`,
-    description: "Better marketing for the best businesses. Creative that makes your customers say WOW.",
-    sameAs: [
-      "https://www.instagram.com/taambetter",
-      "https://www.tiktok.com/@taambetter",
-      "https://www.linkedin.com/company/taam-better-marketing/",
-    ],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "Customer Service",
-      email: "info@taammarketing.com",
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Las Vegas",
-      addressRegion: "NV",
-      addressCountry: "US",
-    },
-  };
+  // Name, phone, area and hours come from lib/business.ts, the same source the footer and contact page use.
+  const organizationSchema = businessSchema();
 
   return (
     <html

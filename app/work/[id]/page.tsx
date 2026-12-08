@@ -11,6 +11,8 @@ import Headline from '@/components/editorial/Headline';
 import MediaCard from '@/components/editorial/MediaCard';
 import Reveal from '@/components/editorial/Reveal';
 import ReelStrip from './ReelStrip';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbSchema } from '@/lib/business';
 import { SITE_URL } from '@/lib/site-url';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -111,6 +113,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: 'Work', path: '/work' }, { name: project.title, path: `/work/${project.id}` }])} />
       <PageHero
         eyebrow={`Case study — ${project.category}`}
         title={project.title.split(' ').reduce<string[]>((lines, word) => {
