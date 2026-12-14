@@ -61,7 +61,7 @@ export default function VerifyPage() {
 
         <h1 className="text-4xl font-black mb-3 text-center">Verify Your Email</h1>
         <p className="text-gray-400 text-lg text-center mb-8">
-          We've sent a verification link to your email. Click it to continue.
+          We&apos;ve sent a verification link to your email. Click it to continue.
         </p>
 
         {error && <div className="bg-red-500/20 border border-red-500 text-red-200 p-4 rounded mb-6">{error}</div>}

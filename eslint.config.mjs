@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/",
     "build/",
     "next-env.d.ts",
+    // Not app code: a local repo copy, Claude skills and one-off print scripts.
+    ".publish-name-fix/",
+    ".claude/",
+    "business-cards/",
   ]),
 ]);
 

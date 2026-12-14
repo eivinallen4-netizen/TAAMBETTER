@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import Arrow from '@/components/editorial/Arrow';
 import { EXPERIENCE_OPTIONS } from '@/app/lib/careers';
@@ -19,7 +19,7 @@ interface Props {
 }
 
 export default function ApplicationForm({ role, roleTitle, linkLabel, proofLabel, proofPlaceholder }: Props) {
-  const startedAt = useRef(Date.now());
+  const [startedAt] = useState(() => Date.now());
   const [form, setForm] = useState({ name: '', email: '', phone: '', experience: '', link: '', proof: '', why: '', company_fax: '' });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export default function ApplicationForm({ role, roleTitle, linkLabel, proofLabel
       const res = await fetch('/api/careers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, role, elapsed_ms: Date.now() - startedAt.current }),
+        body: JSON.stringify({ ...form, role, elapsed_ms: Date.now() - startedAt }),
       });
       if (!res.ok) throw new Error('Submission failed');
       setDone(true);

@@ -241,7 +241,7 @@ export default function FreeVideoOfferPage() {
         <div className="fixed inset-0 z-[110] bg-black/60 flex items-center justify-center px-6">
           <div className="tone-ink rounded-[var(--radius-card)] max-w-sm w-full p-8">
             <h3 className="display display-sm mb-3">Discard your progress?</h3>
-            <p className="text-sm text-white/70 mb-6">Your answers won't be saved if you close this now.</p>
+            <p className="text-sm text-white/70 mb-6">Your answers won&apos;t be saved if you close this now.</p>
             <div className="flex gap-3">
               <button
                 type="button"
@@ -322,7 +322,7 @@ function StepCompanyInfo({
       <div className="space-y-5">
         <div>
           <label className="block eyebrow mb-2" htmlFor="company">
-            What's your company name?
+            What&apos;s your company name?
           </label>
           <input
             id="company"
@@ -338,7 +338,7 @@ function StepCompanyInfo({
         </div>
         <div>
           <label className="block eyebrow mb-2" htmlFor="phone">
-            What's your number?
+            What&apos;s your number?
           </label>
           <input
             id="phone"
