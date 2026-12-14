@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
         throw new AppError(404, 'User not found', ErrorCodes.USER_NOT_FOUND);
       }
 
-      const userEmail = (userResult.rows[0] as any).email;
+      const userEmail = String(userResult.rows[0].email);
       const token = await sendVerificationEmail(session.userId, userEmail);
 
       return NextResponse.json(

@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
       args: [search, searchPattern, searchPattern, searchPattern],
     });
 
-    const total = (countResult.rows[0] as any).count;
+    const total = countResult.rows[0].count;
 
     // Get paginated results
     const result = await db.execute({

@@ -52,6 +52,8 @@ export default function SocialMediaOnboardingForm({ intakeToken }: SocialMediaOn
     if (savedDraft) {
       try {
         const draft = JSON.parse(savedDraft);
+        // localStorage is only readable in the browser, so the draft loads after the first render on purpose.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSelectedPlatforms(draft.platforms || []);
         setStep(draft.step || 1);
         setCurrentPlatformIndex(draft.currentPlatformIndex || 0);
@@ -166,7 +168,7 @@ export default function SocialMediaOnboardingForm({ intakeToken }: SocialMediaOn
         ? '/api/social-media-onboarding/intake'
         : '/api/social-media-onboarding';
 
-      const payload: any = {
+      const payload: { accounts: typeof selectedPlatforms; intakeToken?: string; submitterEmail?: string; submitterName?: string } = {
         accounts: selectedPlatforms,
       };
 

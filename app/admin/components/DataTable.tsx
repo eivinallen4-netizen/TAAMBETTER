@@ -21,7 +21,7 @@ interface DataTableProps<T> {
   currentDir?: 'asc' | 'desc';
 }
 
-export function DataTable<T extends Record<string, any>>({
+export function DataTable<T extends Record<string, unknown>>({
   columns,
   rows,
   keyField,

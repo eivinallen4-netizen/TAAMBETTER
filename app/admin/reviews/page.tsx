@@ -640,7 +640,12 @@ function Requests({ link, onChanged }: { link: ReviewLink | null; onChanged: () 
   // A picked version shows everything finished in that round, whatever its status.
   const [version, setVersion] = useState<ReviewVersion | null>(null);
   const linkId = link?.id ?? null;
-  useEffect(() => setVersion(null), [linkId]);
+  // A new link starts with no version picked (reset during render, not in an effect).
+  const [versionLinkId, setVersionLinkId] = useState(linkId);
+  if (versionLinkId !== linkId) {
+    setVersionLinkId(linkId);
+    setVersion(null);
+  }
   const input = useMemo(
     () => (version && link ? { status: 'all' as const, link_id: link.id, version_id: version.id } : { status: filter, ...(link ? { link_id: link.id } : {}) }),
     [filter, link, version],
@@ -648,7 +653,12 @@ function Requests({ link, onChanged }: { link: ReviewLink | null; onChanged: () 
   const state = useOp<{ requests: ReviewRequest[] }>('list_review_requests', input);
   const { reload } = state;
 
-  useEffect(() => setSelected([]), [filter, link, version]);
+  // Ticks clear when the filter, link or version changes (reset during render, not in an effect).
+  const [tickScope, setTickScope] = useState({ filter, link, version });
+  if (tickScope.filter !== filter || tickScope.link !== link || tickScope.version !== version) {
+    setTickScope({ filter, link, version });
+    setSelected([]);
+  }
 
   // Copy / Export .txt work on the ticked requests, or every request in view when none are ticked.
   // Only ticks on requests still in the list count: one can leave the list (marked done) while ticked.
@@ -837,6 +847,8 @@ function ReviewsScreen() {
   // ?link=<id> keeps the open link across reloads.
   useEffect(() => {
     const id = Number(new URLSearchParams(window.location.search).get('link'));
+    // The URL is only readable in the browser, so this runs after the first render on purpose.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (id) setSelectedId(id);
   }, []);
   useEffect(() => {
@@ -851,7 +863,9 @@ function ReviewsScreen() {
     const tab = window.open('about:blank', '_blank');
     try {
       const { url } = await callOp<{ url: string }>(boot, 'open_review_as_host', { id: link.id });
+      // Navigation, not React state: point the new tab (or this one) at the signed link.
       if (tab) tab.location.href = url;
+      // eslint-disable-next-line react-hooks/immutability
       else window.location.href = url;
     } catch (err) {
       tab?.close();

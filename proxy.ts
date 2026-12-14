@@ -69,7 +69,7 @@ export async function proxy(request: NextRequest) {
           args: [sessionData.userId],
         });
 
-        if (userResult.rows.length > 0 && !(userResult.rows[0] as any).email_verified) {
+        if (userResult.rows.length > 0 && !userResult.rows[0].email_verified) {
           return NextResponse.redirect(new URL('/auth/verify', request.url));
         }
       } catch (dbError) {

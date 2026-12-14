@@ -62,7 +62,7 @@ export async function getSocialMediaAccounts(userId: string): Promise<SocialMedi
     args: [userId],
   });
 
-  return result.rows.map((row: any) => ({
+  return (result.rows as unknown as SocialMediaAccount[]).map((row) => ({
     id: row.id,
     user_id: row.user_id,
     platform: row.platform,
@@ -72,7 +72,7 @@ export async function getSocialMediaAccounts(userId: string): Promise<SocialMedi
     email_salt: row.email_salt,
     password_hash: row.password_hash,
     password_salt: row.password_salt,
-    is_active: row.is_active,
+    is_active: Boolean(row.is_active),
     created_at: row.created_at,
     updated_at: row.updated_at,
   }));
@@ -96,7 +96,7 @@ export async function getSocialMediaAccount(
 
   if (result.rows.length === 0) return null;
 
-  const row = result.rows[0] as any;
+  const row = result.rows[0] as unknown as SocialMediaAccount;
   return {
     id: row.id,
     user_id: row.user_id,
@@ -107,7 +107,7 @@ export async function getSocialMediaAccount(
     email_salt: row.email_salt,
     password_hash: row.password_hash,
     password_salt: row.password_salt,
-    is_active: row.is_active,
+    is_active: Boolean(row.is_active),
     created_at: row.created_at,
     updated_at: row.updated_at,
   };

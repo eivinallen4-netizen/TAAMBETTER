@@ -41,12 +41,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       args: [id],
     });
 
-    const submissions = result.rows.map((row: any) => ({
+    const submissions = result.rows.map((row) => ({
       id: row.id,
       email: row.submitted_by_email,
       name: row.submitted_by_name,
       accountCount: row.account_count,
-      platforms: row.platforms ? row.platforms.split(',') : [],
+      platforms: row.platforms ? String(row.platforms).split(',') : [],
       submittedAt: row.created_at,
     }));
 

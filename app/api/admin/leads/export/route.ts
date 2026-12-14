@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
       args: [search, searchPattern, searchPattern, searchPattern],
     });
 
-    const csv = toCsv(result.rows as any[], [
+    const csv = toCsv(result.rows as unknown as Record<string, unknown>[], [
       { key: 'id', header: 'ID' },
       { key: 'name', header: 'Name' },
       { key: 'phone', header: 'Phone' },

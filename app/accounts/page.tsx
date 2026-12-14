@@ -11,7 +11,7 @@ interface ConnectedAccount {
   is_active: boolean;
 }
 
-const PLATFORM_ICONS: Record<string, any> = {
+const PLATFORM_ICONS: Record<string, typeof Camera> = {
   instagram: Camera,
   facebook: Users,
   tiktok: Music2,

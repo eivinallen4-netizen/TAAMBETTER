@@ -39,7 +39,7 @@ export async function verifyEmail(token: string): Promise<boolean> {
     return false;
   }
 
-  const userId = (result.rows[0] as any).id;
+  const userId = result.rows[0].id;
 
   await client.execute({
     sql: `
@@ -60,5 +60,5 @@ export async function isEmailVerified(userId: string): Promise<boolean> {
   });
 
   if (result.rows.length === 0) return false;
-  return (result.rows[0] as any).email_verified === true;
+  return Boolean(result.rows[0].email_verified);
 }

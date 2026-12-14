@@ -5,7 +5,7 @@ interface LogContext {
   ip?: string;
   userAgent?: string;
   timestamp: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 type LogLevel = 'info' | 'warn' | 'error' | 'debug';

@@ -20,12 +20,12 @@ export async function createOrGetUser(email: string, name?: string): Promise<Use
   });
 
   if (existingResult.rows.length > 0) {
-    const row = existingResult.rows[0] as any;
+    const row = existingResult.rows[0] as unknown as User;
     return {
       id: row.id,
       email: row.email,
       name: row.name,
-      email_verified: row.email_verified,
+      email_verified: Boolean(row.email_verified),
       verification_token: row.verification_token,
       verification_token_expires: row.verification_token_expires,
       created_at: row.created_at,

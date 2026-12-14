@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
       args: [session.userId],
     });
 
-    const links = result.rows.map((row: any) => ({
+    const links = result.rows.map((row) => ({
       id: row.id,
       token: row.token,
       title: row.title,

@@ -55,18 +55,18 @@ export async function POST(request: NextRequest) {
       throw new AppError(404, 'Intake link not found', ErrorCodes.VALIDATION_ERROR);
     }
 
-    const link = linkResult.rows[0] as any;
+    const link = linkResult.rows[0];
 
     if (!link.is_active) {
       throw new AppError(400, 'Intake link is inactive', ErrorCodes.VALIDATION_ERROR);
     }
 
-    if (link.expires_at && new Date(link.expires_at) < new Date()) {
+    if (link.expires_at && new Date(String(link.expires_at)) < new Date()) {
       throw new AppError(400, 'Intake link has expired', ErrorCodes.VALIDATION_ERROR);
     }
 
     const intakeLinkId = link.id;
-    const ownerId = link.user_id;
+    const ownerId = String(link.user_id);
 
     // Validate accounts
     if (!accounts || !Array.isArray(accounts) || accounts.length === 0) {
