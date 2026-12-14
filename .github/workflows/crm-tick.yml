@@ -1,0 +1,23 @@
+# Runs the CRM's frequent jobs (booking reminders, sales sequence steps).
+# Vercel's Hobby plan only allows daily crons, so GitHub calls the tick instead.
+# Needs the repo secret CRON_SECRET, the same value as CRON_SECRET on Vercel.
+name: CRM tick
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the CRM tick
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET secret is not set"; exit 1; fi
+          curl -fsS --max-time 120 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://www.taammarketing.com/api/crm/cron/tick
