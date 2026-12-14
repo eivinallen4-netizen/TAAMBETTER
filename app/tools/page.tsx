@@ -94,6 +94,7 @@ export default function ToolsPage() {
         headline={"We'll\nlook.\nFree."}
         email={siteContent.contact.email}
         buttonLabel="Get free recommendations"
+        primary="talk"
         description="Tell us about the business and we'll review your site, your Google profile and your ads ourselves, then tell you the three things we'd fix first. No pitch deck, no obligation."
         nextSteps={[
           'Answer a few quick questions. About two minutes.',

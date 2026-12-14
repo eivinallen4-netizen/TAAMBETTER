@@ -310,6 +310,6 @@ export const taamReviewsModule = defineModule({
   description: 'Review links for client websites: clients click what to change on their live site, the team pushes the requests to Claude.',
   // Owner and admins (they hold every permission); no other role.
   permissions: { [PERMISSION]: [] },
-  nav: [{ group: 'Website', label: 'Site reviews', href: '/reviews', icon: 'PenLine', permission: PERMISSION, order: 340 }],
+  nav: [{ group: 'Marketing', label: 'Site reviews', href: '/reviews', icon: 'PenLine', permission: PERMISSION, order: 540 }],
   operations,
 });

@@ -337,7 +337,7 @@ export const taamInstallsModule = defineModule({
   // Only the owner: the saved keys reach into every client's CRM.
   permissions: { [PERMISSION]: OWNER_ONLY },
   migrations: installMigrations,
-  nav: [{ group: 'Client CRMs', label: 'Client installs', href: '/installs', icon: 'Building2', permission: PERMISSION, order: 400 }],
+  nav: [{ group: 'Client CRMs', label: 'Client installs', href: '/installs', icon: 'Building2', permission: PERMISSION, order: 600 }],
   cron: [
     {
       id: 'taam-installs.refresh',

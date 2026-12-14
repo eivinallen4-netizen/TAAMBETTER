@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import ContactCTA from '@/app/components/ContactCTA';
+import TrialCTA from '@/app/components/TrialCTA';
 import EdgeTitle from '@/components/editorial/EdgeTitle';
 import LoopVideo from '@/components/editorial/LoopVideo';
 import Mascot from '@/components/editorial/Mascot';
@@ -106,11 +106,11 @@ export default function WorkSection({
             ))}
           </div>
           <Reveal className="relative mt-12 flex flex-col sm:flex-row sm:items-center gap-x-10 gap-y-5">
-            <ContactCTA className="btn btn-solid self-start">
+            <TrialCTA className="btn btn-solid self-start">
               {ctaLabel} <Arrow />
-            </ContactCTA>
+            </TrialCTA>
             <p className="font-semibold text-[color:var(--tone-muted)]">
-              Same team, same process. About two minutes to tell us about yours.
+              Same team, same process. Your first 7 days are on us.
             </p>
             {rest.length === 0 && (
               <Link href="/work" className="eyebrow link-line sm:ml-auto">All work <Arrow /></Link>

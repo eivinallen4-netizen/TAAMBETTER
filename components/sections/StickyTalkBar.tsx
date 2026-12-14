@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import ContactCTA from '@/app/components/ContactCTA';
+import TrialCTA from '@/app/components/TrialCTA';
+import { TRIAL } from '@/app/lib/trial';
 import Arrow from '@/components/editorial/Arrow';
 
 /**
@@ -36,9 +37,9 @@ export default function StickyTalkBar({ phone }: { phone: string }) {
         >
           Call {phone}
         </a>
-        <ContactCTA className="btn btn-solid !py-3 !px-5 shrink-0">
-          Let&apos;s talk <Arrow />
-        </ContactCTA>
+        <TrialCTA className="btn btn-solid !py-3 !px-5 shrink-0">
+          {TRIAL.short} <Arrow />
+        </TrialCTA>
       </div>
     </div>
   );

@@ -49,6 +49,12 @@ const paths = {
 export type IconName = keyof typeof paths;
 
 export const serviceIconNames: Record<string, IconName> = {
+  'organic video': 'creation',
+  'paid ads': 'campaign',
+  websites: 'development',
+  'local seo': 'find',
+  'sms follow-up': 'make',
+  tracking: 'optimization',
   'content strategy': 'strategy',
   'creation & design': 'creation',
   development: 'development',

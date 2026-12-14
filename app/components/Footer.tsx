@@ -7,6 +7,8 @@ import { LEGAL } from '../lib/legal';
 import { SERVICE_PAGES } from '../lib/service-pages';
 import { BUSINESS } from '@/lib/business';
 import ContactCTA from './ContactCTA';
+import TrialCTA from './TrialCTA';
+import { TRIAL } from '../lib/trial';
 import Logo from '@/components/editorial/Logo';
 import Arrow from '@/components/editorial/Arrow';
 
@@ -30,7 +32,11 @@ export default function Footer() {
         <div className="grid grid-cols-12 gap-y-14 gap-x-6">
           <div className="col-span-12 lg:col-span-6">
             <p className="eyebrow mb-6 text-[color:var(--tone-muted)]">Start here</p>
-            <ContactCTA className="display display-md text-left link-line">Tell us the goal you set.</ContactCTA>
+            <TrialCTA className="display display-md text-left link-line">{TRIAL.cta}.</TrialCTA>
+            <p className="mt-6 max-w-sm font-semibold text-[color:var(--tone-muted)]">
+              {TRIAL.line} Rather talk first?{' '}
+              <ContactCTA className="link-line text-white">Tell us the goal you set</ContactCTA>.
+            </p>
           </div>
 
           <div className="col-span-6 md:col-span-4 lg:col-span-2 lg:col-start-7">
@@ -44,7 +50,7 @@ export default function Footer() {
               <li><Link href="/work" className="link-line">Work</Link></li>
               <li><Link href="/about" className="link-line">About</Link></li>
               <li><Link href="/tools" className="link-line">Free tools</Link></li>
-              <li><Link href="/free-video-offer" className="link-line">Free video</Link></li>
+              <li><TrialCTA className="link-line">{TRIAL.name}</TrialCTA></li>
               <li><Link href="/blog" className="link-line">Blog</Link></li>
               <li><Link href="/careers" className="link-line">Careers</Link></li>
               <li><Link href="/contact" className="link-line">Contact</Link></li>

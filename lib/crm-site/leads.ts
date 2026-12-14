@@ -27,7 +27,7 @@ export async function saveWebsiteLead(
 
 /**
  * A private booking link for a lead who just qualified on the website form, so the call they
- * book lands on their record. Returns the link's token (it rides along to Calendly).
+ * book lands on their record. Returns the link's token.
  */
 export async function bookingLinkFor(lead: { id: string; name: string; businessName: string }): Promise<string> {
   const made = (await crm.call('create_appointment_link', {

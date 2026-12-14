@@ -4,11 +4,12 @@
     "tagline": "Better marketing for the best businesses.",
     "description": "TAAM makes creative that makes your customers say WOW. You already got good at what you do. We show it to the people who need to see it. We're a proven team that's always hungry for the next big problem, and if we're not the right fit, we'll tell you and refer you to someone who is.",
     "services": [
-      "Content Strategy",
-      "Creation & Design",
-      "Development",
-      "Campaign Execution",
-      "Performance Optimization"
+      "Organic Video",
+      "Paid Ads",
+      "Websites",
+      "Local SEO",
+      "SMS Follow-Up",
+      "Tracking"
     ]
   },
   "hero": {
@@ -16,7 +17,7 @@
       "eyebrow": "Video marketing for Las Vegas service businesses",
       "title": "30 VIDEOS\nA MONTH.\nMORE\nCUSTOMERS.",
       "subtitle": "Planned, filmed, edited and posted by one Las Vegas team. You show up for the shoot. Your first videos go live within 14 days.",
-      "buttonText": "SEE WHAT WE'D FILM FIRST",
+      "buttonText": "START YOUR FREE 7-DAY TRIAL",
       "videoSrc": "/avant-guard/21c.mp4",
       "imageSrc": "/avant-guard/21c.jpg"
     },

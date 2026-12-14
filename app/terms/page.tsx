@@ -166,7 +166,7 @@ const sections: LegalSection[] = [
     title: 'Other sites and services',
     body: (
       <p>
-        The site links to and uses other services, like Calendly for bookings and social media for our work. Their
+        The site links to and uses other services, like social media for our work. Their
         own terms apply when you use them, and we aren&apos;t responsible for them.
       </p>
     ),

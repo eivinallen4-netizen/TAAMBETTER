@@ -102,6 +102,8 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [fit, setFit] = useState<LeadFit>('possible');
+  // Their own booking link (their details already filled in), from the final submit.
+  const [bookingUrl, setBookingUrl] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const partialSent = useRef(false);
@@ -229,6 +231,7 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
         data.lead_fit ??
           scoreLeadFit({ stage: form.businessStage, budget: form.budget, timeline: form.timeline, role: form.role }),
       );
+      if (typeof data.booking_url === 'string' && data.booking_url.startsWith('/c/book/')) setBookingUrl(data.booking_url);
       setStep('confirmation');
     } catch {
       setSubmitError('Something went wrong sending that. Mind trying again?');
@@ -372,6 +375,7 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
             businessName={form.businessName.trim()}
             fit={fit}
             preLaunch={form.businessStage === 'pre_launch'}
+            bookingUrl={bookingUrl}
             onClose={onClose}
           />
         )}
@@ -691,12 +695,14 @@ function Confirmation({
   businessName,
   fit,
   preLaunch,
+  bookingUrl,
   onClose,
 }: {
   name: string;
   businessName: string;
   fit: LeadFit;
   preLaunch: boolean;
+  bookingUrl: string | null;
   onClose: () => void;
 }) {
   const firstName = name.trim().split(/\s+/)[0] || 'friend';
@@ -724,12 +730,12 @@ function Confirmation({
         ) : (
           <>
             <p className="lede max-w-xl mx-auto mb-10">
-              In the meantime, since you&apos;re already open and selling, you qualify for a free week of video:
-              real content for your business, no retainer.
+              In the meantime, since you&apos;re already open and selling, you qualify for the free 7-day trial:
+              a week of video for your business, no retainer.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/free-video-offer" onClick={onClose} className="btn btn-solid">
-                Get a free week of video <Arrow dir="right" />
+                Start your free 7-day trial <Arrow dir="right" />
               </Link>
               <Link href="/tools" onClick={onClose} className="eyebrow link-line">
                 Or try our free tools
@@ -753,7 +759,7 @@ function Confirmation({
         {businessName || 'your business'}.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Link href={BOOKING_PATH} onClick={onClose} className="btn btn-solid">
+        <Link href={bookingUrl ?? BOOKING_PATH} onClick={onClose} className="btn btn-solid">
           Pick a time <Arrow dir="right" />
         </Link>
       </div>

@@ -111,7 +111,7 @@ export async function initializeTables(db: Client): Promise<void> {
     `);
 
     // Appointment links: a setter makes one per prospect; it opens /call/[token], where they book
-    // the closer's Calendly. Opens are counted here, bookings come in on the Calendly webhook.
+    // a call. Opens and bookings are tracked here. (The calendly_* columns are from the old scheduler.)
     await db.execute(`
       CREATE TABLE IF NOT EXISTS appointment_links (
         id TEXT PRIMARY KEY,

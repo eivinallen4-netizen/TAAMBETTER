@@ -4,8 +4,8 @@ import { saveContact } from './contacts';
 
 // Appointment links. A setter types the prospect's name and business (plus their social or
 // Google Business link if they have it); that makes a CRM contact and a private /call/[token] page
-// where the prospect books a video call on the closer's Calendly. The row tracks when the link was
-// made, opened and booked. Bookings arrive on the Calendly webhook (app/api/calendly/webhook).
+// where the prospect books a video call. The row tracks when the link was made, opened and booked.
+// (The calendly_* columns are left over from the old scheduler; bookings now happen on the CRM's own pages.)
 
 export type AppointmentStatus = 'sent' | 'opened' | 'booked' | 'canceled';
 
@@ -205,7 +205,7 @@ export async function markAppointmentBooked(
     args: [now, details.callStart || null, details.callEnd || null, details.email || null, details.eventUri || null, details.inviteeUri || null, id],
   });
 
-  // What they typed into Calendly fills in the contact (blanks never overwrite).
+  // What they typed when booking fills in the contact (blanks never overwrite).
   const link = await getAppointmentLink(db, id);
   if (link?.contact_id && (details.email || details.phone)) {
     await db.execute({

@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import siteContent from '../content/siteContent.json';
-import ContactCTA from './ContactCTA';
+import TrialCTA from './TrialCTA';
+import { TRIAL } from '../lib/trial';
 import Logo from '@/components/editorial/Logo';
 import Arrow from '@/components/editorial/Arrow';
 
@@ -12,6 +13,7 @@ const links: { href: string; label: string; short?: string }[] = [
   { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Blog' },
   { href: '/tools', label: 'Free tools', short: 'Tools' },
 ];
 
@@ -93,7 +95,7 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <ContactCTA className="btn btn-ghost !py-3 !px-5">Let&apos;s talk</ContactCTA>
+            <TrialCTA className="btn btn-ghost !py-3 !px-5">{TRIAL.name}</TrialCTA>
           </nav>
 
           <button
@@ -134,13 +136,13 @@ export default function Navigation() {
               </li>
             ))}
             <li>
-              <ContactCTA
+              <TrialCTA
                 onOpen={() => setIsOpen(false)}
                 className="display text-[19vw] block text-left outline-type"
               >
                 <span className="eyebrow align-top mr-3 [-webkit-text-stroke:0] text-white">0{links.length + 1}</span>
-                Talk
-              </ContactCTA>
+                Trial
+              </TrialCTA>
             </li>
           </ul>
         </nav>

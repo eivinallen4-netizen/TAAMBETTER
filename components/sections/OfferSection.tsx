@@ -1,4 +1,4 @@
-import ContactCTA from '@/app/components/ContactCTA';
+import TrialCTA from '@/app/components/TrialCTA';
 import Headline from '@/components/editorial/Headline';
 import Reveal from '@/components/editorial/Reveal';
 import Section, { type Tone } from '@/components/editorial/Section';
@@ -16,6 +16,8 @@ interface OfferSectionProps {
   /** What we promise, and what we add on top. Both are work we do, never money off. */
   guarantee?: string;
   bonus?: string;
+  /** The free way in, shown first. */
+  trial?: string;
   /** A real capacity limit, shown beside the button. */
   capacity?: string;
   tone?: Tone;
@@ -26,8 +28,9 @@ interface OfferSectionProps {
  * The named offer, straight under the hero: what you get, what it costs, how fast and what you're
  * signing up for. Answers the price / timing / commitment questions before anyone has to ask.
  */
-export default function OfferSection({ terms, ctaLabel, guarantee, bonus, capacity, tone = 'ink', index = '01' }: OfferSectionProps) {
+export default function OfferSection({ terms, ctaLabel, guarantee, bonus, trial, capacity, tone = 'ink', index = '01' }: OfferSectionProps) {
   const extras = [
+    trial && { label: 'Start free', text: trial },
     guarantee && { label: 'The guarantee', text: guarantee },
     bonus && { label: 'Bonus', text: bonus },
   ].filter(Boolean) as { label: string; text: string }[];
@@ -63,12 +66,16 @@ export default function OfferSection({ terms, ctaLabel, guarantee, bonus, capaci
       </dl>
 
       {extras.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 border-b-2 xl:border-t-2 rule">
+        <div className={`grid grid-cols-1 border-b-2 xl:border-t-2 rule ${extras.length > 2 ? 'lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
           {extras.map((x, i) => (
             <Reveal
               key={x.label}
               delay={i * 0.06}
-              className="py-8 sm:pr-6 xl:py-10 [&:not(:first-child)]:border-t-2 sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-l-2 sm:[&:not(:first-child)]:pl-6 rule"
+              className={`py-8 xl:py-10 [&:not(:first-child)]:border-t-2 rule ${
+                extras.length > 2
+                  ? 'lg:pr-6 lg:[&:not(:first-child)]:border-t-0 lg:[&:not(:first-child)]:border-l-2 lg:[&:not(:first-child)]:pl-6'
+                  : 'sm:pr-6 sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-l-2 sm:[&:not(:first-child)]:pl-6'
+              }`}
             >
               <p className="eyebrow text-[color:var(--tone-muted)]">{x.label}</p>
               <p className="mt-4 text-xl md:text-2xl font-extrabold leading-snug">{x.text}</p>
@@ -78,11 +85,11 @@ export default function OfferSection({ terms, ctaLabel, guarantee, bonus, capaci
       )}
 
       <Reveal className="mt-14 md:mt-20 flex flex-col sm:flex-row sm:items-center gap-x-10 gap-y-5">
-        <ContactCTA className="btn btn-solid self-start">
+        <TrialCTA className="btn btn-solid self-start">
           {ctaLabel} <Arrow />
-        </ContactCTA>
+        </TrialCTA>
         <p className="font-semibold text-[color:var(--tone-muted)]">
-          {capacity ?? 'Two minutes. A real person replies within 1 business day.'}
+          {capacity ?? 'Three quick questions. Then we call to set up your week.'}
         </p>
       </Reveal>
     </Section>

@@ -125,7 +125,7 @@ function posterRow(p: Poster): string {
 
 /** The white ribbon from the site, held straight for email. */
 function ribbon(): string {
-  const words = ['Say WOW', 'Proven team', 'Always hungry', 'Las Vegas'];
+  const words = ['More calls', 'Booked jobs', 'Fast follow-up', 'Las Vegas'];
   const dot = `<span style="display:inline-block;width:7px;height:7px;border-radius:7px;background:${INK};vertical-align:middle;margin:0 12px 4px;"></span>`;
   const line = words.map((w, i) => (i % 2 ? outline(w, 'white') : esc(w))).join(dot);
   return `<tr><td bgcolor="#ffffff" style="background:#fff;padding:16px 0;">

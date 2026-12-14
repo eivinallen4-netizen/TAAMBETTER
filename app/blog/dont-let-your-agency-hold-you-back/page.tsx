@@ -3,6 +3,8 @@ import MorePosts from '../components/MorePosts';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import ContactCTA from '../../components/ContactCTA';
+import TrialCTA from '../../components/TrialCTA';
+import { TRIAL } from '../../lib/trial';
 import PageHero from '@/components/sections/PageHero';
 import Section from '@/components/editorial/Section';
 import Arrow from '@/components/editorial/Arrow';
@@ -326,10 +328,10 @@ export default function DontLetYourAgencyHoldYouBack() {
                 <Link href="/tools" className="link-line font-semibold">
                   free tools
                 </Link>
-                . Already open and selling? You may qualify for a{' '}
-                <Link href="/free-video-offer" className="link-line font-semibold">
-                  free week of video
-                </Link>
+                . Already open and selling? Start with the{' '}
+                <TrialCTA className="link-line font-semibold">
+                  free 7-day trial
+                </TrialCTA>
                 .
               </p>
 
@@ -339,10 +341,11 @@ export default function DontLetYourAgencyHoldYouBack() {
                 your company from passing the goals you set. Give us a call. We&apos;ll give you better marketing, or
                 we&apos;ll refer you to someone who can.
               </p>
-              <div className="pt-4">
-                <ContactCTA className="btn btn-solid">
-                  Let&apos;s talk <Arrow />
-                </ContactCTA>
+              <div className="pt-4 flex flex-wrap gap-3">
+                <TrialCTA className="btn btn-solid">
+                  {TRIAL.cta} <Arrow />
+                </TrialCTA>
+                <ContactCTA className="btn">Let&apos;s talk</ContactCTA>
               </div>
               <ServiceLinks topic="agency social media" />
 

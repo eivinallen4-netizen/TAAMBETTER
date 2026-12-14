@@ -1,4 +1,5 @@
-import ContactCTA from '@/app/components/ContactCTA';
+import TrialCTA from '@/app/components/TrialCTA';
+import { TRIAL } from '@/app/lib/trial';
 import Headline from '@/components/editorial/Headline';
 import Mascot from '@/components/editorial/Mascot';
 import Reveal from '@/components/editorial/Reveal';
@@ -36,7 +37,7 @@ export default function FitSection({
   notFit = defaultNotFit,
   tone = 'orange',
   index = '02',
-  ctaLabel = "Sounds like us. Let's talk",
+  ctaLabel = TRIAL.cta,
 }: FitSectionProps) {
   return (
     <Section tone={tone} index={index} label="Is this you?">
@@ -56,10 +57,10 @@ export default function FitSection({
       </div>
 
       <Reveal className="mt-20 md:mt-28 flex flex-col sm:flex-row sm:items-center gap-x-10 gap-y-6">
-        <ContactCTA className="btn btn-solid self-start">
+        <TrialCTA className="btn btn-solid self-start">
           {ctaLabel} <Arrow />
-        </ContactCTA>
-        <p className="font-semibold">Month to month, no contract. Not a fit? We&apos;ll tell you, and point you to someone who is.</p>
+        </TrialCTA>
+        <p className="font-semibold">Try us for 7 days, on us. After that it&apos;s month to month, no contract. Not a fit? We&apos;ll tell you, and point you to someone who is.</p>
       </Reveal>
     </Section>
   );

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import ContactCTA from '@/app/components/ContactCTA';
+import TrialCTA from '@/app/components/TrialCTA';
+import { TRIAL } from '@/app/lib/trial';
 import HalftoneField from '@/components/editorial/HalftoneField';
 import Headline from '@/components/editorial/Headline';
 import Mascot from '@/components/editorial/Mascot';
@@ -15,7 +17,10 @@ interface CTASectionProps {
   phone?: string;
   tone?: Tone;
   headline?: string;
+  /** Label for the "talk to us" form. */
   buttonLabel?: string;
+  /** Which ask leads: the free 7-day trial (default) or the talk form. The other one sits beside it. */
+  primary?: 'trial' | 'talk';
   services?: string[];
   /** Short "what happens after you click" sequence, shown beside the copy. */
   nextSteps?: string[];
@@ -33,7 +38,8 @@ export default function CTASection({
   phone,
   tone = 'orange',
   headline = "Let's\ntalk.",
-  buttonLabel = 'Get free recommendations',
+  buttonLabel = 'Talk to us first',
+  primary = 'trial',
   services,
   nextSteps,
   faqs,
@@ -69,9 +75,20 @@ export default function CTASection({
           <Reveal className="col-span-12 md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8">
             {description && <p className="lede mb-10">{description}</p>}
             <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
-              <ContactCTA services={services} className="btn btn-solid">
-                {buttonLabel} <Arrow />
-              </ContactCTA>
+              {primary === 'trial' ? (
+                <>
+                  <TrialCTA className="btn btn-solid">
+                    {TRIAL.cta} <Arrow />
+                  </TrialCTA>
+                  <ContactCTA services={services} className="font-semibold link-line">
+                    {buttonLabel}
+                  </ContactCTA>
+                </>
+              ) : (
+                <ContactCTA services={services} className="btn btn-solid">
+                  {buttonLabel} <Arrow />
+                </ContactCTA>
+              )}
               {phone && (
                 <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="font-semibold link-line">
                   {phone}
@@ -83,6 +100,18 @@ export default function CTASection({
                 </a>
               )}
             </div>
+            <p className="mt-8 max-w-md text-sm font-semibold leading-relaxed">
+              {primary === 'trial' ? (
+                <>
+                  {TRIAL.line} {TRIAL.terms}
+                </>
+              ) : (
+                <>
+                  Not ready to talk yet?{' '}
+                  <TrialCTA className="link-line">{TRIAL.cta}</TrialCTA>. {TRIAL.line}
+                </>
+              )}
+            </p>
           </Reveal>
         </div>
 
@@ -103,9 +132,15 @@ export default function CTASection({
                 </details>
               ))}
               <div className="flex flex-wrap items-center gap-x-8 gap-y-5 pt-10">
-                <ContactCTA services={services} className="btn btn-solid">
-                  {buttonLabel} <Arrow />
-                </ContactCTA>
+                {primary === 'trial' ? (
+                  <TrialCTA className="btn btn-solid">
+                    {TRIAL.cta} <Arrow />
+                  </TrialCTA>
+                ) : (
+                  <ContactCTA services={services} className="btn btn-solid">
+                    {buttonLabel} <Arrow />
+                  </ContactCTA>
+                )}
                 <p className="font-semibold">Question not here? Ask it on the call.</p>
               </div>
             </div>

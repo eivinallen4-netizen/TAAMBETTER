@@ -4,6 +4,7 @@ import { taamSiteModule } from '@/lib/crm-site/module';
 import { taamInstallsModule } from '@/lib/crm-site/installs/module';
 import { taamReviewsModule } from '@/lib/crm-site/reviews/module';
 import { renderCrmPackageEmail } from '@/lib/crm-site/email-template';
+import { klaviyoConfigured, sendKlaviyoText } from '@/lib/klaviyo';
 
 // The TAAM CRM (@taam/crm) installed in the TAAM website: staff screens at /admin, customer
 // pages at /c (plus the older /call/[token] and /onboarding/[token] links, which keep working).
@@ -33,6 +34,9 @@ export const crm = createCrm(
     apiKeyPrefix: 'taam',
     // Every email the CRM sends goes out in the website's design (lib/brand-email.ts).
     email: { render: renderCrmPackageEmail },
+    // Texts (booking confirmations, reminders a day and 30 minutes before, booking links) go out
+    // through Klaviyo: a "CRM Text" event whose flow sends {{ event.text }}. Without the key they are logged as skipped.
+    ...(klaviyoConfigured() ? { sms: { send: sendKlaviyoText } } : {}),
     // The website's own tools (lib/crm-site/module.ts) and the client installs list
     // (lib/crm-site/installs, owner only) are always on.
     // Site reviews (lib/crm-site/reviews) talk to the review app on its own subdomain.

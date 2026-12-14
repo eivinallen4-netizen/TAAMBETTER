@@ -1,7 +1,6 @@
 import { crm } from '@/crm';
 
-// Addresses that existed before the CRM moved into @taam/crm (/api/v1, /api/mcp, the Calendly
-// webhook) keep working: each old route hands the request to the CRM under its new path.
+// Addresses that existed before the CRM moved into @taam/crm (/api/v1, /api/mcp) keep working: each old route hands the request to the CRM under its new path.
 
 type Params = Record<string, string | string[] | undefined>;
 type Handler = (request: Request, context: { params: Promise<Params> }) => Promise<Response>;

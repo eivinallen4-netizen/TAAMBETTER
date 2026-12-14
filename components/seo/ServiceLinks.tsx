@@ -6,6 +6,9 @@ const HINTS: Record<string, RegExp> = {
   'short-form-video': /short|reel|tiktok|viral|hook/i,
   'social-media-management': /social|instagram|facebook|linkedin|post|follower|community/i,
   'video-production': /video|film|shoot|youtube|camera|edit/i,
+  'paid-ads': /\bads?\b|ppc|paid|campaign/i,
+  'web-design': /website|web design|landing page|redesign/i,
+  'local-seo': /seo|google business|rank|search/i,
 };
 
 /**
@@ -13,7 +16,7 @@ const HINTS: Record<string, RegExp> = {
  * Articles answer questions; these links send a reader who is ready to hire to the right page.
  */
 export default function ServiceLinks({ topic = '', className = '' }: { topic?: string; className?: string }) {
-  const ranked = [...SERVICE_PAGES].sort((a, b) => Number(HINTS[b.slug]?.test(topic) ?? false) - Number(HINTS[a.slug]?.test(topic) ?? false));
+  const ranked = [...SERVICE_PAGES].sort((a, b) => Number(HINTS[b.slug]?.test(topic) ?? false) - Number(HINTS[a.slug]?.test(topic) ?? false)).slice(0, 3);
 
   return (
     <p className={`font-semibold text-[color:var(--tone-muted)] ${className}`}>

@@ -159,7 +159,6 @@ const sections: LegalSection[] = [
           <li><strong>Turso</strong>, our database provider, stores form submissions and client records.</li>
           <li><strong>Resend</strong> delivers the emails we send you, such as reports and replies.</li>
           <li><strong>Our text-messaging provider</strong> delivers texts to people who agreed to them.</li>
-          <li><strong>Calendly</strong> handles bookings if you schedule a call with us.</li>
           <li><strong>Payment and accounting tools</strong> process client invoices. We never see or store full card numbers.</li>
         </ul>
         <p>

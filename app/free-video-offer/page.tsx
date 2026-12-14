@@ -4,13 +4,28 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Arrow from '@/components/editorial/Arrow';
 import SmsConsent from '../components/SmsConsent';
+import { isPlausiblePhone } from '../lib/cta';
+import { TRIAL_FROM_KEY } from '../lib/trial';
+import { BUSINESS } from '@/lib/business';
+
+/** Back to the page the visitor opened the form from, or home. */
+function leaveForm() {
+  let to = '/';
+  try {
+    const from = sessionStorage.getItem(TRIAL_FROM_KEY);
+    if (from && from.startsWith('/') && !from.startsWith('//') && !from.startsWith('/free-video-offer')) to = from;
+  } catch {
+    // Private mode: go home.
+  }
+  window.location.href = to;
+}
 
 type Step = 1 | 2 | 3 | 'confirmation';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isValidPhone(phone: string) {
-  return phone.replace(/\D/g, '').length >= 10;
+  return isPlausiblePhone(phone);
 }
 
 const emptyFormState = {
@@ -57,13 +72,13 @@ export default function FreeVideoOfferPage() {
     if (dirty) {
       setShowExitConfirm(true);
     } else {
-      window.location.href = '/';
+      leaveForm();
     }
   }
 
   function discardAndClose() {
     setShowExitConfirm(false);
-    window.location.href = '/';
+    leaveForm();
   }
 
   function updateField(field: keyof typeof emptyFormState, value: string) {
@@ -85,7 +100,7 @@ export default function FreeVideoOfferPage() {
   }
 
   async function handleSubmit() {
-    // The free week is only for businesses already making sales, so a zero-sales answer isn't sent.
+    // The free trial is only for businesses already making sales, so a zero-sales answer isn't sent.
     if (form.salesRange === '0') {
       setStep('confirmation');
       return;
@@ -124,7 +139,7 @@ export default function FreeVideoOfferPage() {
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Free video offer form"
+      aria-label="Free 7-day trial form"
       tabIndex={-1}
       className="fixed inset-0 z-[100] tone-orange overflow-y-auto outline-none"
     >
@@ -159,7 +174,16 @@ export default function FreeVideoOfferPage() {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-6 py-14 md:py-20">
+      <form
+        className="max-w-3xl mx-auto px-6 py-14 md:py-20"
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (step === 1 && step1Valid) goNext();
+          else if (step === 2 && step2Valid) goNext();
+          else if (step === 3 && step3Valid && !submitting) handleSubmit();
+        }}
+      >
         {step === 1 && (
           <StepName value={form.name} onChange={(value) => updateField('name', value)} />
         )}
@@ -176,7 +200,7 @@ export default function FreeVideoOfferPage() {
         {step === 3 && (
           <StepSalesRange value={form.salesRange} onChange={(value) => updateField('salesRange', value)} submitError={submitError} />
         )}
-        {step === 'confirmation' && <Confirmation name={form.name} noSalesYet={form.salesRange === '0'} />}
+        {step === 'confirmation' && <Confirmation name={form.name} phone={form.phone} noSalesYet={form.salesRange === '0'} />}
 
         {step !== 'confirmation' && (
           <div className="flex items-center justify-between mt-10">
@@ -194,26 +218,24 @@ export default function FreeVideoOfferPage() {
 
             {step === 3 ? (
               <button
-                type="button"
+                type="submit"
                 disabled={!step3Valid || submitting}
-                onClick={handleSubmit}
                 className="btn btn-solid disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
               >
-                {submitting ? 'Sending…' : 'Last Step'}
+                {submitting ? 'Sending…' : <>Start my free trial <Arrow dir="right" /></>}
               </button>
             ) : (
               <button
-                type="button"
+                type="submit"
                 disabled={step === 1 ? !step1Valid : !step2Valid}
-                onClick={goNext}
                 className="btn btn-solid disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
               >
-                {step === 1 ? 'Continue' : 'One Step Closer'} <Arrow dir="right" />
+                {step === 1 ? 'Continue' : 'Last question'} <Arrow dir="right" />
               </button>
             )}
           </div>
         )}
-      </div>
+      </form>
 
       {showExitConfirm && (
         <div className="fixed inset-0 z-[110] bg-black/60 flex items-center justify-center px-6">
@@ -246,20 +268,23 @@ export default function FreeVideoOfferPage() {
 function StepName({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <h1 className="display display-md mb-5">LET'S GET YOU A FREE WEEK OF VIDEO</h1>
+      <h1 className="display display-md mb-5">START YOUR FREE 7-DAY TRIAL</h1>
       <p className="lede mb-4 text-white/85">
-        A full week of content for your business, on us. This offer is only for businesses that are already open
-        and making sales.
+        7 days of video for your business, on us. Only for businesses that are already open and making sales.
       </p>
-      <p className="mb-10 text-sm text-white/75">You will be contacted to confirm important info</p>
+      <p className="mb-10 text-sm font-semibold text-white/85">
+        Three quick questions, under a minute. Then we call you to set up your week.
+      </p>
       <div className="space-y-5">
         <div>
           <label className="block eyebrow mb-2" htmlFor="name">
-            Name
+            Your name
           </label>
           <input
             id="name"
             type="text"
+            autoComplete="name"
+            autoFocus
             required
             value={value}
             onChange={(e) => onChange(e.target.value)}
@@ -292,8 +317,8 @@ function StepCompanyInfo({
 
   return (
     <div>
-      <h1 className="display display-md mb-5">You're almost there</h1>
-      <p className="lede mb-10 text-white/85">Confirm important info</p>
+      <h1 className="display display-md mb-5">Where do we reach you?</h1>
+      <p className="lede mb-10 text-white/85">We call this number to set up your 7 days. A real person, no bots.</p>
       <div className="space-y-5">
         <div>
           <label className="block eyebrow mb-2" htmlFor="company">
@@ -302,6 +327,8 @@ function StepCompanyInfo({
           <input
             id="company"
             type="text"
+            autoComplete="organization"
+            autoFocus
             required
             value={businessName}
             onChange={(e) => onBusinessNameChange(e.target.value)}
@@ -316,6 +343,7 @@ function StepCompanyInfo({
           <input
             id="phone"
             type="tel"
+            autoComplete="tel"
             required
             value={phone}
             onChange={(e) => onPhoneChange(e.target.value)}
@@ -351,13 +379,14 @@ function StepSalesRange({
 }) {
   return (
     <div>
-      <h1 className="display display-md mb-5">LAST STEP - IT'S ALL OR NOTHING</h1>
-      <p className="lede mb-10 text-white/85">How many sales have you made this year?</p>
+      <h1 className="display display-md mb-5">Last question.</h1>
+      <p className="lede mb-10 text-white/85">How many sales have you made this year? A rough number is fine.</p>
       <div className="space-y-3" role="radiogroup" aria-label="Sales range">
         {[
           { value: '0', label: '0' },
           { value: '1-5', label: '1-5' },
           { value: '5-15', label: '5-15' },
+          { value: '15-45', label: '15-45' },
           { value: '45+', label: '45+' },
         ].map((opt) => {
           const selected = value === opt.value;
@@ -386,14 +415,15 @@ function StepSalesRange({
   );
 }
 
-function Confirmation({ name, noSalesYet }: { name: string; noSalesYet: boolean }) {
+function Confirmation({ name, phone, noSalesYet }: { name: string; phone: string; noSalesYet: boolean }) {
+  const firstName = name.trim().split(/\s+/)[0] || 'friend';
   if (noSalesYet) {
     return (
       <div className="text-center py-10">
         <h1 className="display display-lg mb-6">Not quite yet</h1>
         <p className="lede max-w-lg mx-auto mb-10">
-          The free week of video is only for businesses that are already open and making sales. Once the first
-          sales are in, come back and we&apos;ll get you filmed.
+          The free 7-day trial is only for businesses that are already open and making sales. Once the first
+          sales are in, come back and we&apos;ll get you started.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link href="/tools" className="btn btn-solid">
@@ -412,16 +442,22 @@ function Confirmation({ name, noSalesYet }: { name: string; noSalesYet: boolean 
 
   return (
     <div className="text-center py-10">
-      <h1 className="display display-lg mb-6">Thanks for Attending</h1>
-      <p className="lede max-w-lg mx-auto mb-10">We will reach out shortly.</p>
+      <h1 className="display display-lg mb-6">You&apos;re in, {firstName}.</h1>
+      <p className="lede max-w-lg mx-auto mb-10">
+        We&apos;ll call you at {phone.trim()} within 1 business day to set up your 7 days.
+      </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Link
-          href="/"
-          className="btn btn-solid"
-        >
-          Check Us Out <Arrow dir="right" />
+        <Link href="/work" className="btn btn-solid">
+          See our work <Arrow dir="right" />
         </Link>
       </div>
+      <p className="font-semibold max-w-lg mx-auto mt-8">
+        Rather not wait? Call{' '}
+        <a href={BUSINESS.phoneHref} className="link-line">
+          {BUSINESS.phone}
+        </a>
+        .
+      </p>
       <Link
         href="/"
         className="block mx-auto mt-8 eyebrow opacity-80 hover:opacity-100 transition"

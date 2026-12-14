@@ -236,10 +236,10 @@ export const taamSiteModule = defineModule({
   permissions: { [PERMISSION]: [] },
   migrations: deckMigrations,
   nav: [
-    { group: 'Website', label: 'SEO pages', href: '/pages', icon: 'FileText', permission: PERMISSION, order: 300 },
-    { group: 'Website', label: 'Website slides', href: '/website-deck', icon: 'Presentation', permission: PERMISSION, order: 310 },
-    { group: 'Website', label: 'Client slides', href: '/decks', icon: 'Presentation', permission: PERMISSION, order: 320 },
-    { group: 'Website', label: 'Free video offers', href: '/video-offers', icon: 'Video', permission: PERMISSION, order: 330 },
+    { group: 'Marketing', label: 'SEO pages', href: '/pages', icon: 'FileText', permission: PERMISSION, order: 500 },
+    { group: 'Marketing', label: 'Website slides', href: '/website-deck', icon: 'Presentation', permission: PERMISSION, order: 510 },
+    { group: 'Marketing', label: 'Client slides', href: '/decks', icon: 'Presentation', permission: PERMISSION, order: 520 },
+    { group: 'Marketing', label: 'Free video offers', href: '/video-offers', icon: 'Video', permission: PERMISSION, order: 530 },
   ],
   operations: [
     fromWebsite('list_pages'),

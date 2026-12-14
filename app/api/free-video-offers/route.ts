@@ -1,6 +1,13 @@
 import { randomUUID } from 'crypto';
 import { createClient } from '@libsql/client';
 import { smsConsentRecord } from '@/app/lib/legal';
+import { isPlausiblePhone } from '@/app/lib/cta';
+import { getClientIp } from '@/lib/logger';
+import { createRateLimiter, handleRateLimit } from '@/lib/ratelimit';
+
+// The trial form is the site's main button, so it gets the same guard as the contact form.
+const trialLimiter = createRateLimiter({ windowMs: 60 * 60 * 1000, maxRequests: 10 });
+const SALES_RANGES = ['1-5', '5-15', '15-45', '45+'];
 
 interface FreeVideoOffer {
   id: string;
@@ -79,6 +86,9 @@ async function writeOffer(offer: FreeVideoOffer): Promise<{ success: boolean; er
 }
 
 export async function POST(request: Request) {
+  const limit = trialLimiter(request as Parameters<typeof trialLimiter>[0], `trial:${getClientIp(request.headers)}`);
+  if (!limit.allowed) return handleRateLimit(limit.resetTime!);
+
   await initializeTable();
 
   let body: Record<string, unknown>;
@@ -88,10 +98,17 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
   }
 
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
-  const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
-  const businessName = typeof body.business_name === 'string' ? body.business_name.trim() : '';
+  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 200) : '';
+  const phone = typeof body.phone === 'string' ? body.phone.trim().slice(0, 40) : '';
+  const businessName = typeof body.business_name === 'string' ? body.business_name.trim().slice(0, 200) : '';
   const salesRange = typeof body.sales_range === 'string' ? body.sales_range.trim() : '';
+
+  if (phone && !isPlausiblePhone(phone)) {
+    return Response.json({ error: 'Please use a real phone number' }, { status: 400 });
+  }
+  if (salesRange && !SALES_RANGES.includes(salesRange)) {
+    return Response.json({ error: 'Unknown sales range' }, { status: 400 });
+  }
 
   if (!name || !phone || !businessName || !salesRange) {
     return Response.json(

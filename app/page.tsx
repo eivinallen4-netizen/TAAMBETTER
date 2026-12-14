@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import siteContent from './content/siteContent.json';
-import ContactCTA from './components/ContactCTA';
+import TrialCTA from './components/TrialCTA';
+import { TRIAL } from './lib/trial';
 import Marquee from '@/components/editorial/Marquee';
 import { avantGuardCredit, maintenanceAmericaCredit } from '@/components/editorial/ShortCredit';
 import HomeHero from '@/components/sections/HomeHero';
@@ -20,10 +21,10 @@ import { SITE_URL } from '@/lib/site-url';
 // The layout template only applies to inner pages, so the homepage sets its full title: service, city, brand.
 export const metadata: Metadata = {
   title: { absolute: "Video Marketing Agency in Las Vegas, NV | TAAM" },
-  description: "30 videos a month, more customers. Planned, filmed, edited and posted by one Las Vegas team. First videos live within 14 days. Month to month, no contract.",
+  description: "30 videos a month, more customers. Planned, filmed, edited and posted by one Las Vegas team. Start with a free 7-day trial. Month to month, no contract.",
   openGraph: {
     title: "Video Marketing Agency in Las Vegas, NV | TAAM",
-    description: "30 videos a month, more customers. First videos live within 14 days. Month to month, no contract.",
+    description: "30 videos a month, more customers. Start with a free 7-day trial. Month to month, no contract.",
     type: "website",
     images: [
       {
@@ -90,11 +91,11 @@ export default function Home() {
         }
         actions={
           <>
-            <ContactCTA className="btn btn-solid shrink-0 self-start sm:self-auto">
+            <TrialCTA className="btn btn-solid shrink-0 self-start sm:self-auto">
               {ctaLabel} <Arrow />
-            </ContactCTA>
+            </TrialCTA>
             <p className="max-w-sm text-sm font-semibold leading-snug text-[color:var(--tone-muted)]">
-              {GUARANTEE} Month to month, no contract. Or call{' '}
+              {TRIAL.line} After that it&apos;s month to month, no contract. Or call{' '}
               <a href={`tel:${content.contact.phone.replace(/[^+\d]/g, '')}`} className="link-line text-white">
                 {content.contact.phone}
               </a>
@@ -125,7 +126,7 @@ export default function Home() {
 
       <div className="overflow-x-clip">
         <div className="ribbon">
-          <Marquee items={['Say WOW', 'Proven team', 'Always hungry', 'Las Vegas']} />
+          <Marquee items={['More calls', 'Booked jobs', 'Fast follow-up', 'Las Vegas']} />
         </div>
       </div>
 
@@ -133,6 +134,7 @@ export default function Home() {
         index="01"
         ctaLabel={ctaLabel}
         guarantee={GUARANTEE}
+        trial={`Try us before you pay for a month: ${TRIAL.line.charAt(0).toLowerCase() + TRIAL.line.slice(1)}`}
         bonus="A fresh photo set for your Google Business Profile, shot the same day as your first videos."
         capacity="One film crew, so we take on 3 new businesses a month."
         terms={[
@@ -173,15 +175,19 @@ export default function Home() {
         title={content.homepage.ctaText}
         email={content.contact.email}
         headline={'Give us\na call.'}
-        buttonLabel={ctaLabel}
+        buttonLabel="Talk to us first"
         phone={content.contact.phone}
         description="Don't let a ten-year relationship with your agency, or the employee you handed social media to, stop your company from passing the goals you set. We'll see if we can give you better marketing. If we can't, we'll refer you to someone who can."
         nextSteps={[
-          'Answer a few quick questions. About two minutes.',
-          "Look like a fit? Pick your call time right there. If not, a real person replies within 1 business day.",
-          "If we're the right team, we show you what we'd do first. If we're not, we refer you to someone who is.",
+          'Start the free 7-day trial. Three quick questions, under a minute.',
+          'We call you to confirm the details and set up your week of video.',
+          "After 7 days you decide. Keep going month to month, or stop and owe nothing.",
         ]}
         faqs={[
+          {
+            q: 'How does the free 7-day trial work?',
+            a: "It's a week of video for your business, on us. You answer three quick questions, we call to confirm the details, then we get to work. It's only for businesses that are already open and making sales. After the 7 days you decide: keep going month to month, or stop and owe nothing.",
+          },
           {
             q: 'What does it cost?',
             a: "Most clients start with the 30-Video Month at $3,000 a month: 30 short videos and 3 long-form videos. From there we add or take things away based on what you need and what you can afford. Have $2,500? We'd do 30 shorts and 1 long-form. What we don't do is discounts. We believe in the quality of the work, and if we ever want to do you a favor, we'll just do it for free.",
@@ -202,6 +208,16 @@ export default function Home() {
             ),
           },
           {
+            q: 'Do you only do video?',
+            a: (
+              <>
+                No. Video is where most clients start. We also run Google and Meta ads, build websites, do local
+                SEO and text every ad lead back, and we look at the whole path to find where customers get lost.{' '}
+                <Link href="/services" className="link-line">See every service</Link>.
+              </>
+            ),
+          },
+          {
             q: 'How fast will I see results?',
             a: "Your first videos go live within 14 days of kickoff. Results take longer: content compounds, and it takes a few months to show what it can do. We decide what winning looks like in real numbers before we make anything. If you need results in two weeks, we're not the right fit.",
           },
@@ -214,9 +230,9 @@ export default function Home() {
             a: (
               <>
                 We&apos;ll say so, and we&apos;ll refer you to someone who is. Not open yet? Start with our{' '}
-                <Link href="/tools" className="link-line">free tools</Link>. Already open and selling? You may
-                qualify for a{' '}
-                <Link href="/free-video-offer" className="link-line">free week of video</Link>.
+                <Link href="/tools" className="link-line">free tools</Link>. Already open and selling? Start with
+                the{' '}
+                <TrialCTA className="link-line">free 7-day trial</TrialCTA>.
               </>
             ),
           },

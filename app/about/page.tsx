@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import siteContent from '../content/siteContent.json';
 import ContactCTA from '../components/ContactCTA';
+import TrialCTA from '../components/TrialCTA';
+import { TRIAL } from '../lib/trial';
 import PageHero from '@/components/sections/PageHero';
 import ManifestoSection from '@/components/sections/ManifestoSection';
 import ServicesSection from '@/components/sections/ServicesSection';
@@ -50,9 +52,12 @@ export default function About() {
         subtitle={hero.subtitle}
         image={{ src: hero.imageSrc, video: hero.videoSrc, alt: 'Guests at A Night of Connection & Cocktails, a real estate networking event TAAM filmed at the Rouge Room, Red Rock Casino' }}
         actions={
-          <ContactCTA className="btn btn-solid">
-            Work with us <Arrow />
-          </ContactCTA>
+          <>
+            <TrialCTA className="btn btn-solid">
+              {TRIAL.cta} <Arrow />
+            </TrialCTA>
+            <ContactCTA className="btn">Talk to us first</ContactCTA>
+          </>
         }
       />
 

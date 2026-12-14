@@ -3,11 +3,11 @@
 import { useEffect, type ReactNode } from 'react';
 import Link from 'next/link';
 import Mascot from '@/components/editorial/Mascot';
-import { BOOKING_PATH } from '@/lib/brand-email';
 
 // The "pick a time" block on a setter's private /call/[token] page. Booking happens on the CRM's
-// schedule (the Marketing Strategy booking page); this page only counts the visit on the CRM's
-// appointment link and shows the call time once the link is marked booked.
+// page for the same link (/c/book/<token>), which already knows the prospect's name, email and
+// phone, so they only pick a time. This page counts the visit; "?seen=1" stops the CRM page
+// counting it again.
 
 interface Props {
   token: string;
@@ -63,7 +63,7 @@ export default function CallBooking({ token, initial, heading }: Props) {
             </h2>
           </>
         )}
-        <Link href={BOOKING_PATH} className="btn btn-solid">
+        <Link href={`/c/book/${token}?seen=1`} className="btn btn-solid">
           Open the schedule →
         </Link>
       </div>

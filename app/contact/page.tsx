@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ContactCTA from '../components/ContactCTA';
+import TrialCTA from '../components/TrialCTA';
+import { TRIAL } from '../lib/trial';
 import { SERVICE_PAGES } from '../lib/service-pages';
 import PageHero from '@/components/sections/PageHero';
 import Section from '@/components/editorial/Section';
@@ -92,7 +94,12 @@ export default function Contact() {
             </a>
           </>
         }
-        note="Two minutes. A real person replies within 1 business day."
+        note={
+          <>
+            Two minutes. A real person replies within 1 business day. Not ready to talk yet?{' '}
+            <TrialCTA className="link-line">{TRIAL.cta}</TrialCTA>.
+          </>
+        }
       />
 
       <Section tone="ink" index="01" label="The details">

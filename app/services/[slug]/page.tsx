@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import siteContent from '../../content/siteContent.json';
 import ContactCTA from '../../components/ContactCTA';
-import { SERVICE_PAGES, getServicePage, PRICE_LINE } from '../../lib/service-pages';
+import TrialCTA from '../../components/TrialCTA';
+import { TRIAL } from '../../lib/trial';
+import { SERVICE_PAGES, getServicePage, PRICE_LINE, BONUS_LINE } from '../../lib/service-pages';
 import PageHero from '@/components/sections/PageHero';
 import CTASection from '@/components/sections/CTASection';
 import Section from '@/components/editorial/Section';
@@ -46,6 +48,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const phone = siteContent.contact.phone;
   const others = SERVICE_PAGES.filter((s) => s.slug !== service.slug);
   const url = `${SITE_URL}/services/${service.slug}`;
+  const firstMove = service.firstMove ?? 'film';
+  const ctaLabel = `See what we'd ${firstMove} first`;
+  // The trial is a week of video, so it leads on the video pages. Ads, websites and SEO lead with the talk form.
+  const trialFirst = !service.price;
 
   return (
     <>
@@ -85,13 +91,29 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         subtitle={service.intro}
         image={service.image}
         actions={
-          <ContactCTA className="btn btn-solid">
-            See what we&apos;d film first <Arrow />
-          </ContactCTA>
+          trialFirst ? (
+            <>
+              <TrialCTA className="btn btn-solid">
+                {TRIAL.cta} <Arrow />
+              </TrialCTA>
+              <ContactCTA className="btn">{ctaLabel}</ContactCTA>
+            </>
+          ) : (
+            <ContactCTA className="btn btn-solid">
+              {ctaLabel} <Arrow />
+            </ContactCTA>
+          )
         }
         note={
           <>
-            Month to month, no contract. Or call{' '}
+            {trialFirst ? (
+              <>{TRIAL.line} After that it&apos;s month to month, no contract.</>
+            ) : (
+              <>
+                Month to month, no contract. Not ready to talk yet?{' '}
+                <TrialCTA className="link-line">{TRIAL.cta}</TrialCTA>: {TRIAL.line.charAt(0).toLowerCase() + TRIAL.line.slice(1)}
+              </>
+            )} Or call{' '}
             <a href={BUSINESS.phoneHref} className="link-line">
               {phone}
             </a>
@@ -121,7 +143,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </dl>
         <Reveal className="mt-14 md:mt-20 max-w-3xl">
           <p className="eyebrow mb-4 text-[color:var(--tone-muted)]">What it costs</p>
-          <p className="text-xl md:text-2xl font-extrabold leading-snug">{PRICE_LINE}</p>
+          <p className="text-xl md:text-2xl font-extrabold leading-snug">{service.price ?? PRICE_LINE}</p>
+          <p className="mt-4 text-base md:text-lg font-medium leading-snug text-[color:var(--tone-muted)]">{BONUS_LINE}</p>
         </Reveal>
       </Section>
 
@@ -187,10 +210,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <CTASection
         title={`${service.name} in Las Vegas`}
         headline={'Give us\na call.'}
-        buttonLabel="See what we'd film first"
+        buttonLabel={ctaLabel}
+        primary={trialFirst ? 'trial' : 'talk'}
         phone={phone}
         email={siteContent.contact.email}
-        description="Tell us the goal you set. We'll show you what we'd film first. If we're not the right team, we'll refer you to someone who is."
+        description={`Tell us the goal you set. We'll show you what we'd ${firstMove} first. If we're not the right team, we'll refer you to someone who is.`}
         faqs={service.faqs}
       />
     </>

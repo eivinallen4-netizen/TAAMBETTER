@@ -35,4 +35,12 @@ These answer questions, not hiring searches. They already exist as blog posts an
 
 - **A long-form or YouTube video page.** The site says "3 long-form videos a month" and nothing more. A page needs real facts: how long they are, where they are published, an example. It lives on the video production page until then.
 - **Pages for Henderson, Summerlin or North Las Vegas.** The site names only Las Vegas. A page for another city needs something true to say about work done there. The same text with the city swapped would be a doorway page.
-- **Website design or SEO pages.** The Google profile's description mentions websites, but the site's offer is video. Add a page only if it is sold as a service.
+## Added 10 December 2026: ads, websites and SEO are sold as services
+
+| Keyword (service + place) | Home page | H1 |
+|---|---|---|
+| google ads / meta ads management las vegas | `/services/paid-ads` | Google and Meta ads in Las Vegas |
+| web design las vegas | `/services/web-design` | Web design in Las Vegas |
+| local seo las vegas | `/services/local-seo` | Local SEO in Las Vegas |
+
+These three have no client results on the page yet. Add real numbers and footage when there are some.

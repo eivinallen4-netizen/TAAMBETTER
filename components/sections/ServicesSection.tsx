@@ -23,8 +23,11 @@ export default function ServicesSection({ services, showMoreLink = true, tone = 
         <Reveal className="col-span-12 md:col-span-5 lg:col-span-4 lg:col-start-9 self-end">
           <p className="lede">
             We can&apos;t make your product great. You did that. We make the creative that shows it to the people
-            who need to see it, with strategy, video, design and development under one roof.
+            who need to see it, with video, ads, websites and SEO under one roof.
           </p>
+          <Link href="/services" className="eyebrow link-line inline-block mt-8 mr-8">
+            See every service <Arrow />
+          </Link>
           {showMoreLink && (
             <Link href="/about" className="eyebrow link-line inline-block mt-8">
               More about us <Arrow />

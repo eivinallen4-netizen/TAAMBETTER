@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ContactCTA from '@/app/components/ContactCTA';
+import TrialCTA from '@/app/components/TrialCTA';
+import { TRIAL } from '@/app/lib/trial';
 import Arrow from '@/components/editorial/Arrow';
 import InsightArticle, { defaultSchema, jsonLdHtml } from '@/components/insights/InsightArticle';
 import JsonLd from '@/components/seo/JsonLd';
@@ -60,9 +62,10 @@ export default async function InsightPage({ params }: Props) {
         publishedAt={page.published_at}
         cta={
           <>
-            <ContactCTA className="btn btn-solid">
-              Let&apos;s talk <Arrow />
-            </ContactCTA>
+            <TrialCTA className="btn btn-solid">
+              {TRIAL.cta} <Arrow />
+            </TrialCTA>
+            <ContactCTA className="btn">Let&apos;s talk</ContactCTA>
             <ServiceLinks topic={`${page.main_keyword} ${page.title}`} className="basis-full max-w-2xl" />
           </>
         }

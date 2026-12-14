@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import type { NextRequest } from 'next/server';
-import { saveWebsiteLead } from '@/lib/crm-site/leads';
+import { bookingLinkFor, saveWebsiteLead } from '@/lib/crm-site/leads';
 import { getClientIp, logger } from '@/lib/logger';
 import { createRateLimiter, handleRateLimit } from '@/lib/ratelimit';
 import {
@@ -166,7 +166,17 @@ export async function POST(request: NextRequest) {
     console.error('Turso write failed:', tursoResult.error);
   }
 
-  // A qualified lead books the call on the confirmation screen, through the CRM's schedule
-  // (/c/meet/marketing-strategy), not a Calendly appointment link.
-  return Response.json({ success: true, completion_status: contact.completion_status, lead_fit: contact.lead_fit });
+  // A qualified lead books the call on the confirmation screen. They just gave us their name,
+  // email and phone, so they get their own booking link: the schedule already knows who they are
+  // and the call lands on their record. Without one, the general schedule still works.
+  let bookingUrl: string | undefined;
+  if (isFinalSubmit && contact.lead_fit !== 'early' && tursoResult.contactId) {
+    try {
+      const token = await bookingLinkFor({ id: tursoResult.contactId, name, businessName });
+      bookingUrl = `/c/book/${token}`;
+    } catch (err) {
+      logger.warn('Contact form booking link not made', { error: err instanceof Error ? err.message : String(err) });
+    }
+  }
+  return Response.json({ success: true, completion_status: contact.completion_status, lead_fit: contact.lead_fit, booking_url: bookingUrl });
 }
