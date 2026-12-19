@@ -677,11 +677,11 @@ function StepContactInfo({
       <p className="mt-6 text-sm text-white/80">
         No spam, no newsletter sign-up. Your info goes to our team and nowhere else. By sending this you agree to our{' '}
         <Link href="/terms" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">
-          Terms
+          Terms and Conditions
         </Link>{' '}
         and{' '}
         <Link href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">
-          Privacy policy
+          Privacy Policy
         </Link>
         .
       </p>

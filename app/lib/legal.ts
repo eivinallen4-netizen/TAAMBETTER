@@ -10,28 +10,40 @@ export const LEGAL = {
   county: 'Clark County',
   site: 'taammarketing.com',
   smsProgram: 'TAAM Marketing Texts',
-  updated: 'November 14, 2026',
+  updated: 'December 19, 2026',
 } as const;
 
 /**
  * Bump the version whenever the SMS wording below changes. It is saved with each opt-in so we can show
  * which wording a person agreed to.
  */
-export const SMS_CONSENT_VERSION = '2026-11-14-v2';
+export const SMS_CONSENT_VERSION = '2026-12-19-v3';
 
-/** The message types, matching the use cases on the SMS registration. Shown beside every SMS checkbox. */
+/**
+ * The SMS campaign is registered as CUSTOMER CARE. Every page must describe exactly that and nothing more:
+ * no marketing or promotional texts, or the carriers reject the campaign.
+ */
 export const SMS_MESSAGE_TYPES =
-  'replies to inquiries, call scheduling and appointment reminders, project and account updates, and occasional marketing messages about TAAM Marketing services';
+  'customer care messages only: replies to your inquiry, consultation call scheduling and appointment reminders, and updates about your project or account. We do not send marketing or promotional texts';
+
+/** The stated frequency, shown beside the checkbox and on the Terms and Privacy pages. */
+export const SMS_FREQUENCY =
+  'Message frequency varies. You may receive up to 4 messages per week about your inquiry, appointments or account.';
+
+/** A real-looking sample customer care text, shown on the Terms page. */
+export const SMS_EXAMPLE =
+  'Hi Jane, reminder from TAAM Marketing: your consultation call is tomorrow at 2:00 PM. Reply here if you need to reschedule. Reply STOP to opt out.';
 
 /** The checkbox label itself. */
 export const SMS_CONSENT_LABEL =
-  `Yes, text me. I agree to receive text messages from ${LEGAL.brand} (${LEGAL.entity}) at the phone number I ` +
-  'provided. Messages may be sent with automated technology. Consent is not a condition of purchase.';
+  `Yes, text me customer care messages. I agree to receive customer care text messages from ${LEGAL.brand} ` +
+  `(${LEGAL.entity}) at the phone number I provided about my inquiry, appointments and account. ` +
+  'Consent is not a condition of purchase.';
 
 /** The required disclosures, listed right under the checkbox label. */
 export const SMS_DISCLOSURES = [
   { label: 'Message types', text: `${SMS_MESSAGE_TYPES.charAt(0).toUpperCase()}${SMS_MESSAGE_TYPES.slice(1)}.` },
-  { label: 'Message frequency', text: 'Message frequency varies based on your inquiry and project.' },
+  { label: 'Message frequency', text: SMS_FREQUENCY },
   { label: 'Rates', text: 'Message and data rates may apply.' },
   { label: 'Opt out', text: 'Reply STOP to any message to opt out at any time.' },
   {

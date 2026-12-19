@@ -38,7 +38,7 @@ export default function SmsConsent({
           <li>
             See our{' '}
             <Link href="/terms#text-messages" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">
-              Terms
+              Terms and Conditions
             </Link>{' '}
             and{' '}
             <Link href="/privacy#text-messages" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">

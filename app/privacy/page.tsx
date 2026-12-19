@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/sections/PageHero';
 import LegalSections, { type LegalSection } from '@/components/sections/LegalSections';
-import { LEGAL, SMS_MESSAGE_TYPES } from '../lib/legal';
+import { LEGAL, SMS_FREQUENCY, SMS_MESSAGE_TYPES } from '../lib/legal';
 import siteContent from '../content/siteContent.json';
 
 export const metadata: Metadata = {
@@ -110,7 +110,7 @@ const sections: LegalSection[] = [
           <li>
             <strong>What we send:</strong> {SMS_MESSAGE_TYPES}.
           </li>
-          <li><strong>How often:</strong> message frequency varies based on your inquiry and project.</li>
+          <li><strong>How often:</strong> {SMS_FREQUENCY}</li>
           <li><strong>Cost:</strong> message and data rates may apply, depending on your mobile plan.</li>
           <li>
             <strong>Opting out:</strong> reply <strong>STOP</strong>{' '}to any text and we&apos;ll stop texting that number.
@@ -121,6 +121,12 @@ const sections: LegalSection[] = [
           </li>
           <li>Carriers are not liable for delayed or undelivered messages.</li>
         </ul>
+        <p>
+          <strong>
+            SMS consent, and phone numbers collected for SMS communication purposes, will not be shared with any third
+            party or affiliates for marketing purposes.
+          </strong>
+        </p>
         <p>
           <strong>
             We do not sell, rent or share your mobile number or text-message opt-in with third parties or affiliates

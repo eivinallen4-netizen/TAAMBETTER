@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHero from '@/components/sections/PageHero';
 import LegalSections, { type LegalSection } from '@/components/sections/LegalSections';
-import { LEGAL, SMS_MESSAGE_TYPES } from '../lib/legal';
+import { LEGAL, SMS_EXAMPLE, SMS_FREQUENCY, SMS_MESSAGE_TYPES } from '../lib/legal';
 import siteContent from '../content/siteContent.json';
 
 export const metadata: Metadata = {
@@ -74,35 +74,58 @@ const sections: LegalSection[] = [
   },
   {
     id: 'text-messages',
-    title: 'Text messaging terms',
+    title: 'SMS Terms & Conditions',
     body: (
       <>
         <p>
-          <strong>Program:</strong> {LEGAL.smsProgram}, run by {LEGAL.brand} ({LEGAL.entity}). When you check the
-          text-message box on one of our forms, you agree to get text messages from {LEGAL.brand} at the number you
-          gave: {SMS_MESSAGE_TYPES}. Messages may be sent with automated technology.
+          <strong>SMS consent communication:</strong> The information (phone numbers) obtained as part of the SMS
+          consent process will not be shared with third parties for marketing purposes.
         </p>
-        <ul>
-          <li><strong>Consent is optional.</strong> You don&apos;t have to agree to texts to send a form or buy from us.</li>
-          <li><strong>Message frequency varies</strong> based on your inquiry and project.</li>
-          <li><strong>Message and data rates may apply.</strong> Check your mobile plan.</li>
-          <li>
-            <strong>To stop:</strong> reply <strong>STOP</strong>{' '}(or CANCEL, END, QUIT, UNSUBSCRIBE) to any message.
-            We&apos;ll confirm with one final text and then stop. Reply <strong>START</strong> to opt back in.
-          </li>
-          <li>
-            <strong>For help:</strong> reply <strong>HELP</strong>, email <Email /> or call <Phone />.
-          </li>
-          <li>Carriers are not liable for delayed or undelivered messages.</li>
-          <li>You must be 18 or older and the account holder of the number, or have the account holder&apos;s permission.</li>
-          <li>
-            If you change or give up your number, reply STOP first or tell us, so texts don&apos;t reach the next owner.
-          </li>
-        </ul>
         <p>
-          We never sell or share your mobile number or text opt-in with third parties for their marketing. See the{' '}
-          <Privacy>text-message section of our Privacy Policy</Privacy> for how we handle your number.
+          <strong>Types of SMS communications:</strong> If you have consented to receive text messages from{' '}
+          {LEGAL.brand} ({LEGAL.entity}), you may receive {SMS_MESSAGE_TYPES}.
         </p>
+        <p>
+          <strong>Example:</strong> &ldquo;{SMS_EXAMPLE}&rdquo;
+        </p>
+        <p>
+          <strong>Message frequency:</strong> {SMS_FREQUENCY}
+        </p>
+        <p>
+          <strong>Potential fees for SMS messaging:</strong>{' '}Standard message and data rates may apply, depending on
+          your carrier&apos;s pricing plan. These fees may vary if the message is sent domestically or internationally.
+        </p>
+        <p>
+          <strong>Opt-in method:</strong> You may opt in to receive SMS messages from {LEGAL.brand} by submitting an
+          online form on {LEGAL.site} with the optional SMS consent checkbox checked. The checkbox is never
+          pre-selected.
+        </p>
+        <p>
+          <strong>Opt-out method:</strong> You can opt out of receiving SMS messages at any time. To do so, reply{' '}
+          <strong>STOP</strong>{' '}to any SMS message you receive (CANCEL, END, QUIT and UNSUBSCRIBE also work). We&apos;ll
+          send one final message confirming you&apos;re unsubscribed. You can also contact us directly at <Email /> or{' '}
+          <Phone /> to be removed from our messaging list.
+        </p>
+        <p>
+          <strong>Help:</strong> If you are having any issues, reply with the keyword <strong>HELP</strong>. You can
+          also get help directly from us at <Email />, <Phone /> or our{' '}
+          <Link href="/contact" className="link-line font-semibold">contact page</Link>.
+        </p>
+        <p>
+          <strong>Additional options:</strong> If you do not wish to receive SMS messages, you can choose not to check
+          the SMS consent box on our forms. You can still send the form and work with us.
+        </p>
+        <p><strong>Standard messaging disclosures:</strong></p>
+        <ul>
+          <li>Message and data rates may apply.</li>
+          <li>You can opt out at any time by texting &ldquo;STOP.&rdquo;</li>
+          <li>
+            For assistance, text &ldquo;HELP&rdquo; or visit our <Privacy /> and{' '}
+            <Link href="/terms" className="link-line font-semibold">Terms and Conditions</Link> pages.
+          </li>
+          <li>Message frequency may vary.</li>
+          <li>Carriers are not liable for delayed or undelivered messages.</li>
+        </ul>
       </>
     ),
   },
