@@ -330,7 +330,7 @@ export default function DontLetYourAgencyHoldYouBack() {
                 </Link>
                 . Already open and selling? Start with the{' '}
                 <TrialCTA className="link-line font-semibold">
-                  free 7-day trial
+                  7 free videos
                 </TrialCTA>
                 .
               </p>

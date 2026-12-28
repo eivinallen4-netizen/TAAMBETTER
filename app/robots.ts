@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: ['/'],
-        disallow: ['/admin', '/onboarding/', '/call/', '/intake/', '/intake-management', '/*.json$', '/__*', '/.next/'],
+        disallow: ['/admin', '/onboarding/', '/call/', '/intake/', '/intake-management', '/refer/dashboard', '/*.json$', '/__*', '/.next/'],
       },
       {
         userAgent: 'Googlebot',

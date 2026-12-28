@@ -21,10 +21,10 @@ import { SITE_URL } from '@/lib/site-url';
 // The layout template only applies to inner pages, so the homepage sets its full title: service, city, brand.
 export const metadata: Metadata = {
   title: { absolute: "Video Marketing Agency in Las Vegas, NV | TAAM" },
-  description: "30 videos a month, more customers. Planned, filmed, edited and posted by one Las Vegas team. Start with a free 7-day trial. Month to month, no contract.",
+  description: "30 videos a month, more customers. Planned, filmed, edited and posted by one Las Vegas team. Start with 7 free videos. Month to month, no contract.",
   openGraph: {
     title: "Video Marketing Agency in Las Vegas, NV | TAAM",
-    description: "30 videos a month, more customers. Start with a free 7-day trial. Month to month, no contract.",
+    description: "30 videos a month, more customers. Start with 7 free videos. Month to month, no contract.",
     type: "website",
     images: [
       {
@@ -179,14 +179,14 @@ export default function Home() {
         phone={content.contact.phone}
         description="Don't let a ten-year relationship with your agency, or the employee you handed social media to, stop your company from passing the goals you set. We'll see if we can give you better marketing. If we can't, we'll refer you to someone who can."
         nextSteps={[
-          'Start the free 7-day trial. Three quick questions, under a minute.',
-          'We call you to confirm the details and set up your week of video.',
-          "After 7 days you decide. Keep going month to month, or stop and owe nothing.",
+          'Ask for your 7 free videos. Three quick questions, under a minute.',
+          'We call you to confirm the details and set up your 7 videos.',
+          "After your 7 videos you decide. Keep going month to month, or stop and owe nothing.",
         ]}
         faqs={[
           {
-            q: 'How does the free 7-day trial work?',
-            a: "It's a week of video for your business, on us. You answer three quick questions, we call to confirm the details, then we get to work. It's only for businesses that are already open and making sales. After the 7 days you decide: keep going month to month, or stop and owe nothing.",
+            q: 'How do the 7 free videos work?',
+            a: "We make 7 videos for your business, on us: shorts, reels or long-form. You answer three quick questions, we call to confirm the details, then we get to work. It's only for businesses that are already open and making sales. After the 7 videos you decide: keep going month to month, or stop and owe nothing.",
           },
           {
             q: 'What does it cost?',
@@ -231,8 +231,8 @@ export default function Home() {
               <>
                 We&apos;ll say so, and we&apos;ll refer you to someone who is. Not open yet? Start with our{' '}
                 <Link href="/tools" className="link-line">free tools</Link>. Already open and selling? Start with
-                the{' '}
-                <TrialCTA className="link-line">free 7-day trial</TrialCTA>.
+                your{' '}
+                <TrialCTA className="link-line">7 free videos</TrialCTA>.
               </>
             ),
           },

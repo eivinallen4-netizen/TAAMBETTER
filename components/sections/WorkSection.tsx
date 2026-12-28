@@ -110,7 +110,7 @@ export default function WorkSection({
               {ctaLabel} <Arrow />
             </TrialCTA>
             <p className="font-semibold text-[color:var(--tone-muted)]">
-              Same team, same process. Your first 7 days are on us.
+              Same team, same process. Your first 7 videos are on us.
             </p>
             {rest.length === 0 && (
               <Link href="/work" className="eyebrow link-line sm:ml-auto">All work <Arrow /></Link>

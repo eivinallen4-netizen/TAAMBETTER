@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Free 7-Day Trial',
+  title: '7 Free Videos for Your Business',
   description:
-    'Start a free 7-day trial with TAAM: 7 days of video for your business, on us. Only for businesses that are already open and making sales.',
+    'Get 7 free videos from TAAM: shorts, reels or long-form, made for your business. Only for businesses that are already open and making sales.',
   alternates: { canonical: '/free-video-offer' },
 };
 

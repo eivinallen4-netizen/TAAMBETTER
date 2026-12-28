@@ -140,8 +140,8 @@ export default function HomeHero({
   return (
     <section className="tone-orange relative isolate overflow-clip">
       <HalftoneField />
-      {/* Extra bottom room: the tilted ribbon below overlaps this section's last ~5rem. */}
-      <div className="gutter flex min-h-svh flex-col pt-28 md:pt-32 pb-20 md:pb-28">
+      {/* Extra top room for the referral strip above the menu. Extra bottom room: the tilted ribbon below overlaps this section's last ~5rem. */}
+      <div className="gutter flex min-h-svh flex-col pt-36 md:pt-40 pb-20 md:pb-28">
         <div className="enter-fade flex items-baseline justify-between gap-6" style={d(0.05)}>
           {/* The page heading: it says what we do and where. The big promise below keeps its look as the next heading down. */}
           <h1 className="eyebrow">{eyebrow}</h1>

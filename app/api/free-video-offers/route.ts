@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import { createClient } from '@libsql/client';
 import { smsConsentRecord } from '@/app/lib/legal';
 import { isPlausiblePhone } from '@/app/lib/cta';
+import { attachReferral } from '@/lib/referrals/store';
 import { getClientIp } from '@/lib/logger';
 import { createRateLimiter, handleRateLimit } from '@/lib/ratelimit';
 
@@ -132,6 +133,8 @@ export async function POST(request: Request) {
     console.error('Write failed:', result.error);
     return Response.json({ error: 'Failed to save offer' }, { status: 500 });
   }
+
+  await attachReferral({ name, businessName, phone, source: 'free_videos' });
 
   return Response.json({ success: true, id: offer.id });
 }

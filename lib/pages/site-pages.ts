@@ -18,7 +18,8 @@ const CORE: SitePage[] = [
   { path: '/about', title: 'About TAAM | Content Marketing Agency', main_keyword: 'content marketing agency las vegas' },
   { path: '/work', title: 'Our Work: Video and Content Marketing', main_keyword: 'video marketing case studies' },
   { path: '/tools', title: 'Free Marketing Tools for Small Businesses', main_keyword: 'free marketing tools for small businesses' },
-  { path: '/free-video-offer', title: 'Free 7-Day Trial', main_keyword: 'free video marketing for small business' },
+  { path: '/free-video-offer', title: '7 Free Videos for Your Business', main_keyword: 'free video marketing for small business' },
+  { path: '/refer', title: 'Referral Program: Get Paid for Every Client You Send', main_keyword: 'marketing agency referral program' },
   { path: '/blog', title: 'Marketing Blog: Video, Social and Lead Generation', main_keyword: 'marketing blog' },
   {
     path: '/blog/dont-let-your-agency-hold-you-back',

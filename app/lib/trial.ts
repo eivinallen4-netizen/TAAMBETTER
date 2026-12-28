@@ -1,15 +1,15 @@
 /**
- * The free 7-day trial: the first step for a new business. One place for its name, link and
+ * The 7 free videos: the first step for a new business. One place for its name, link and
  * wording, so every button and form on the site says the same thing.
- * It is a week of video, on us. Free work we add, never money off a plan.
+ * Seven videos, shorts, reels or long-form, on us. Free work we add, never money off a plan.
  */
 export const TRIAL = {
   path: '/free-video-offer',
-  name: 'Free 7-day trial',
-  cta: 'Start your free 7-day trial',
-  short: 'Free trial',
+  name: '7 free videos',
+  cta: 'Get your 7 free videos',
+  short: '7 free videos',
   /** What it is, in one line. */
-  line: '7 days of video for your business, on us.',
+  line: '7 free shorts, reels or long-form videos for your business.',
   /** Who it is for. */
   terms: 'For businesses already open and making sales.',
 } as const;

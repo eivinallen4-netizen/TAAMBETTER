@@ -52,6 +52,7 @@ export default function Footer() {
               <li><Link href="/tools" className="link-line">Free tools</Link></li>
               <li><TrialCTA className="link-line">{TRIAL.name}</TrialCTA></li>
               <li><Link href="/blog" className="link-line">Blog</Link></li>
+              <li><Link href="/refer" className="link-line">Referral program</Link></li>
               <li><Link href="/careers" className="link-line">Careers</Link></li>
               <li><Link href="/contact" className="link-line">Contact</Link></li>
               <li><Link href="/blog/dont-let-your-agency-hold-you-back" className="link-line">Is your agency holding you back?</Link></li>

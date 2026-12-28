@@ -50,7 +50,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const url = `${SITE_URL}/services/${service.slug}`;
   const firstMove = service.firstMove ?? 'film';
   const ctaLabel = `See what we'd ${firstMove} first`;
-  // The trial is a week of video, so it leads on the video pages. Ads, websites and SEO lead with the talk form.
+  // The free offer is 7 videos, so it leads on the video pages. Ads, websites and SEO lead with the talk form.
   const trialFirst = !service.price;
 
   return (

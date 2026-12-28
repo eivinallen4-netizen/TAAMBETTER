@@ -100,7 +100,7 @@ export default function FreeVideoOfferPage() {
   }
 
   async function handleSubmit() {
-    // The free trial is only for businesses already making sales, so a zero-sales answer isn't sent.
+    // The free videos are only for businesses already making sales, so a zero-sales answer isn't sent.
     if (form.salesRange === '0') {
       setStep('confirmation');
       return;
@@ -139,7 +139,7 @@ export default function FreeVideoOfferPage() {
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Free 7-day trial form"
+      aria-label="7 free videos form"
       tabIndex={-1}
       className="fixed inset-0 z-[100] tone-orange overflow-y-auto outline-none"
     >
@@ -222,7 +222,7 @@ export default function FreeVideoOfferPage() {
                 disabled={!step3Valid || submitting}
                 className="btn btn-solid disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
               >
-                {submitting ? 'Sending…' : <>Start my free trial <Arrow dir="right" /></>}
+                {submitting ? 'Sending…' : <>Get my 7 free videos <Arrow dir="right" /></>}
               </button>
             ) : (
               <button
@@ -268,12 +268,12 @@ export default function FreeVideoOfferPage() {
 function StepName({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <h1 className="display display-md mb-5">START YOUR FREE 7-DAY TRIAL</h1>
+      <h1 className="display display-md mb-5">GET YOUR 7 FREE VIDEOS</h1>
       <p className="lede mb-4 text-white/85">
-        7 days of video for your business, on us. Only for businesses that are already open and making sales.
+        Shorts, reels or long-form, made for your business. Only for businesses that are already open and making sales.
       </p>
       <p className="mb-10 text-sm font-semibold text-white/85">
-        Three quick questions, under a minute. Then we call you to set up your week.
+        Three quick questions, under a minute. Then we call you to set up your videos.
       </p>
       <div className="space-y-5">
         <div>
@@ -318,7 +318,7 @@ function StepCompanyInfo({
   return (
     <div>
       <h1 className="display display-md mb-5">Where do we reach you?</h1>
-      <p className="lede mb-10 text-white/85">We call this number to set up your 7 days. A real person, no bots.</p>
+      <p className="lede mb-10 text-white/85">We call this number to set up your 7 videos. A real person, no bots.</p>
       <div className="space-y-5">
         <div>
           <label className="block eyebrow mb-2" htmlFor="company">
@@ -422,7 +422,7 @@ function Confirmation({ name, phone, noSalesYet }: { name: string; phone: string
       <div className="text-center py-10">
         <h1 className="display display-lg mb-6">Not quite yet</h1>
         <p className="lede max-w-lg mx-auto mb-10">
-          The free 7-day trial is only for businesses that are already open and making sales. Once the first
+          The 7 free videos are only for businesses that are already open and making sales. Once the first
           sales are in, come back and we&apos;ll get you started.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -444,7 +444,7 @@ function Confirmation({ name, phone, noSalesYet }: { name: string; phone: string
     <div className="text-center py-10">
       <h1 className="display display-lg mb-6">You&apos;re in, {firstName}.</h1>
       <p className="lede max-w-lg mx-auto mb-10">
-        We&apos;ll call you at {phone.trim()} within 1 business day to set up your 7 days.
+        We&apos;ll call you at {phone.trim()} within 1 business day to set up your 7 videos.
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
         <Link href="/work" className="btn btn-solid">

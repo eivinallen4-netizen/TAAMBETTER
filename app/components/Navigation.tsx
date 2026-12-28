@@ -8,6 +8,7 @@ import TrialCTA from './TrialCTA';
 import { TRIAL } from '../lib/trial';
 import Logo from '@/components/editorial/Logo';
 import Arrow from '@/components/editorial/Arrow';
+import ReferralBar from '@/components/referrals/ReferralBar';
 
 const links: { href: string; label: string; short?: string }[] = [
   { href: '/', label: 'Home' },
@@ -59,8 +60,8 @@ export default function Navigation() {
     return null;
   }
 
-  // Ad landing pages: logo only, so paid traffic isn't pulled off the page.
-  if (pathname === '/score') {
+  // Ad landing pages and referral links: logo only, so visitors aren't pulled off the page.
+  if (pathname === '/score' || pathname.startsWith('/r/')) {
     return (
       <header className="absolute inset-x-0 top-0 z-50">
         <div className="gutter flex h-20 items-center text-white">
@@ -79,6 +80,7 @@ export default function Navigation() {
           hidden && !isOpen ? '-translate-y-full' : 'translate-y-0'
         } ${solid && !isOpen ? 'bg-taam-near-black/90 backdrop-blur-md' : 'bg-transparent'}`}
       >
+        {pathname === '/' && !isOpen && <ReferralBar />}
         <div className="gutter flex h-20 items-center justify-between text-white">
           <Link href="/" aria-label="TAAM home" className="relative z-[70] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             <Logo className="h-5 md:h-6" />
@@ -141,7 +143,7 @@ export default function Navigation() {
                 className="display text-[19vw] block text-left outline-type"
               >
                 <span className="eyebrow align-top mr-3 [-webkit-text-stroke:0] text-white">0{links.length + 1}</span>
-                Trial
+                7 free
               </TrialCTA>
             </li>
           </ul>

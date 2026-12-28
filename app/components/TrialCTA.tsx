@@ -9,7 +9,7 @@ interface TrialCTAProps {
   onOpen?: () => void;
 }
 
-/** The site's main button: opens the free 7-day trial form. */
+/** The site's main button: opens the 7 free videos form. */
 export default function TrialCTA({ children, className, onOpen }: TrialCTAProps) {
   return (
     <Link

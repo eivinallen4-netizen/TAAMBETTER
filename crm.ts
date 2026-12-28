@@ -3,6 +3,7 @@ import { createCrm } from '@taam/crm/next';
 import { taamSiteModule } from '@/lib/crm-site/module';
 import { taamInstallsModule } from '@/lib/crm-site/installs/module';
 import { taamReviewsModule } from '@/lib/crm-site/reviews/module';
+import { taamReferralsModule } from '@/lib/crm-site/referrals/module';
 import { renderCrmPackageEmail } from '@/lib/crm-site/email-template';
 import { klaviyoConfigured, sendKlaviyoText } from '@/lib/klaviyo';
 
@@ -40,7 +41,7 @@ export const crm = createCrm(
     // The website's own tools (lib/crm-site/module.ts) and the client installs list
     // (lib/crm-site/installs, owner only) are always on.
     // Site reviews (lib/crm-site/reviews) talk to the review app on its own subdomain.
-    modules: { 'taam-site': true, 'taam-installs': true, 'taam-reviews': true },
+    modules: { 'taam-site': true, 'taam-installs': true, 'taam-reviews': true, 'taam-referrals': true },
     // The appointment setters keep Appointments (only the links they made) and the Call list.
     // Leads, onboarding, sales settings and deleting from the call list stay owner-only.
     permissions: {
@@ -53,10 +54,11 @@ export const crm = createCrm(
         'TAAM never offers discounts. Never write "discount", "% off", "deal", "save" or "sale" in an email, a page or a quote. A smaller budget gets a smaller scope at the same rates.',
         'Onboarding is only for clients who have paid.',
         'Confirm with the user before deleting anything or sending email.',
+        'Referral program: commissions are 20% of month 1, then 5% a month for up to 4 more months, on the monthly retainer only (never hosting, ad spend or software). Recording a payout does not send money.',
         'Site reviews: list_review_requests returns only requests the team pushed (queued). Set each to in_progress, make the change in the code of that site, then update_review_requests with done and a short plain reply the client will read.',
         'SEO pages for /insights: call list_pages first (it covers the whole site and shows rejection notes). create_page always saves for review; publish only when the user asks.',
       ],
     },
   }),
-  [taamSiteModule, taamInstallsModule, taamReviewsModule]
+  [taamSiteModule, taamInstallsModule, taamReviewsModule, taamReferralsModule]
 );

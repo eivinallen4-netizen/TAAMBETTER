@@ -60,7 +60,7 @@ export default function FitSection({
         <TrialCTA className="btn btn-solid self-start">
           {ctaLabel} <Arrow />
         </TrialCTA>
-        <p className="font-semibold">Try us for 7 days, on us. After that it&apos;s month to month, no contract. Not a fit? We&apos;ll tell you, and point you to someone who is.</p>
+        <p className="font-semibold">Try us with 7 free videos. After that it&apos;s month to month, no contract. Not a fit? We&apos;ll tell you, and point you to someone who is.</p>
       </Reveal>
     </Section>
   );

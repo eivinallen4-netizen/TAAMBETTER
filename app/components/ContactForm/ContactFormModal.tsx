@@ -730,12 +730,12 @@ function Confirmation({
         ) : (
           <>
             <p className="lede max-w-xl mx-auto mb-10">
-              In the meantime, since you&apos;re already open and selling, you qualify for the free 7-day trial:
-              a week of video for your business, no retainer.
+              In the meantime, since you&apos;re already open and selling, you qualify for 7 free videos:
+              shorts, reels or long-form, no retainer.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link href="/free-video-offer" onClick={onClose} className="btn btn-solid">
-                Start your free 7-day trial <Arrow dir="right" />
+                Get your 7 free videos <Arrow dir="right" />
               </Link>
               <Link href="/tools" onClick={onClose} className="eyebrow link-line">
                 Or try our free tools

@@ -304,7 +304,15 @@ export function renderBrandEmail(e: BrandEmail): { html: string; text: string } 
 }
 
 /** Sends through Resend. Throws with a readable message so the CRM can show why it didn't go. */
-export async function sendBrandEmail(opts: { to: string; subject: string; html: string; text: string; tag: string }): Promise<void> {
+export async function sendBrandEmail(opts: {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+  tag: string;
+  /** Sign-in codes: no copy goes to the team. */
+  secret?: boolean;
+}): Promise<void> {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error('Email is not set up yet (RESEND_API_KEY is missing)');
   const res = await fetch('https://api.resend.com/emails', {
@@ -314,7 +322,7 @@ export async function sendBrandEmail(opts: { to: string; subject: string; html: 
       from: process.env.CRM_EMAIL_FROM || process.env.TOOL_EMAIL_FROM || 'TAAM <hello@mail.taammarketing.com>',
       to: [opts.to],
       reply_to: REPLY_TO,
-      ...(process.env.TOOL_EMAIL_BCC ? { bcc: [process.env.TOOL_EMAIL_BCC] } : {}),
+      ...(process.env.TOOL_EMAIL_BCC && !opts.secret ? { bcc: [process.env.TOOL_EMAIL_BCC] } : {}),
       subject: opts.subject,
       html: opts.html,
       text: opts.text,

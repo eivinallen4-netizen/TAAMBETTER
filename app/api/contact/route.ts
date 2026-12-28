@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import type { NextRequest } from 'next/server';
 import { bookingLinkFor, saveWebsiteLead } from '@/lib/crm-site/leads';
+import { attachReferral } from '@/lib/referrals/store';
 import { getClientIp, logger } from '@/lib/logger';
 import { createRateLimiter, handleRateLimit } from '@/lib/ratelimit';
 import {
@@ -50,9 +51,9 @@ function pickOption(options: QualifierOption[], value: unknown): string {
 }
 
 /** Saves the lead in the CRM (/admin/leads). Returns the lead's id. */
-async function writeToTurso(contact: Contact): Promise<{ success: boolean; contactId?: string; error?: string }> {
+async function writeToTurso(contact: Contact): Promise<{ success: boolean; contactId?: string; created?: boolean; error?: string }> {
   try {
-    const { id: contactId } = await saveWebsiteLead({
+    const { id: contactId, created } = await saveWebsiteLead({
       name: contact.name,
       email: contact.email,
       phone: contact.phone,
@@ -70,7 +71,7 @@ async function writeToTurso(contact: Contact): Promise<{ success: boolean; conta
       sms_consent: contact.sms_consent,
     });
 
-    return { success: true, contactId };
+    return { success: true, contactId, created };
   } catch (err) {
     return { success: false, error: err instanceof Error ? err.message : 'Unknown Turso error' };
   }
@@ -177,6 +178,10 @@ export async function POST(request: NextRequest) {
     } catch (err) {
       logger.warn('Contact form booking link not made', { error: err instanceof Error ? err.message : String(err) });
     }
+  }
+  // Came in on somebody's referral link? Credit them. A half-filled form waits until there's an email to go on.
+  if (contact.lead_fit !== 'not_a_lead' && EMAIL_RE.test(email)) {
+    await attachReferral({ name, businessName, email, phone, clientId: tursoResult.contactId, newLead: tursoResult.created, bookingUrl, source: 'contact_form' });
   }
   return Response.json({ success: true, completion_status: contact.completion_status, lead_fit: contact.lead_fit, booking_url: bookingUrl });
 }

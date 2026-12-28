@@ -19,7 +19,7 @@ interface CTASectionProps {
   headline?: string;
   /** Label for the "talk to us" form. */
   buttonLabel?: string;
-  /** Which ask leads: the free 7-day trial (default) or the talk form. The other one sits beside it. */
+  /** Which ask leads: the 7 free videos (default) or the talk form. The other one sits beside it. */
   primary?: 'trial' | 'talk';
   services?: string[];
   /** Short "what happens after you click" sequence, shown beside the copy. */
