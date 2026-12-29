@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Headline from '@/components/editorial/Headline';
 import Mascot from '@/components/editorial/Mascot';
 import Reveal from '@/components/editorial/Reveal';
@@ -7,7 +6,7 @@ import Section from '@/components/editorial/Section';
 import Arrow from '@/components/editorial/Arrow';
 import HalftoneField from '@/components/editorial/HalftoneField';
 import PayoutCalculator from '@/components/referrals/PayoutCalculator';
-import SignIn from '@/components/referrals/SignIn';
+import SendReferral from '@/components/referrals/SendReferral';
 import JsonLd from '@/components/seo/JsonLd';
 import { BUSINESS, breadcrumbSchema } from '@/lib/business';
 import { googleConfigured } from '@/lib/referrals/auth';
@@ -25,9 +24,8 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { title: 'Sign in', detail: 'Google or your email. That makes your account.' },
-  { title: 'Pick what they need', detail: 'Videos, ads, a website, SEO. Not sure? Say so.' },
-  { title: 'Send your link', detail: 'They fill in a short form and book a call with us. We do the selling.' },
+  { title: 'Say who it is', detail: 'A name or a business. Sign in once so we know who to pay.' },
+  { title: 'Send the link', detail: 'It opens our calendar. They pick a time. We do the selling.' },
   { title: 'Get paid', detail: 'About a week after they pay us. Direct deposit or cash.' },
 ];
 
@@ -53,9 +51,11 @@ export default function ReferPage() {
             <Headline as="h1" immediate text={'Send us\na client.\nGet paid.'} outlineFrom={2} className="col-span-12 text-[14vw] lg:col-span-8 lg:text-[9.4vw]" />
             <Mascot pose="money-gun" size={520} priority className="mascot-pop col-span-8 col-start-5 h-auto w-full lg:col-span-4 lg:col-start-9" />
           </div>
-          <div className="mt-12 flex flex-col items-start gap-8 md:mt-16 md:flex-row md:items-center">
-            <Link href={REFERRAL.paths.login} className="btn btn-solid shrink-0">Get your link <Arrow dir="right" /></Link>
-            <p className="lede max-w-xl">20% of their first month. Then 5% every month they stay, for up to 4 more.</p>
+          <div id="send" className="mt-12 grid scroll-mt-28 grid-cols-12 gap-x-6 gap-y-10 md:mt-16">
+            <div className="col-span-12 lg:col-span-6">
+              <SendReferral google={googleConfigured()} site={SITE_URL} />
+            </div>
+            <p className="lede col-span-12 max-w-xl lg:col-span-5 lg:col-start-8">20% of their first month. Then 5% every month they stay, for up to 4 more.</p>
           </div>
         </div>
       </section>
@@ -108,7 +108,7 @@ export default function ReferPage() {
             </p>
           </div>
           <div className="col-span-12 lg:col-span-5">
-            <SignIn google={googleConfigured()} />
+            <a href="#send" className="btn btn-solid">Send someone <Arrow dir="right" /></a>
           </div>
         </div>
       </Section>

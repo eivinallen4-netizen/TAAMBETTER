@@ -27,10 +27,12 @@ interface SignInProps {
   name?: string;
   /** Google sent them back without signing in. */
   problem?: boolean;
+  /** Stay on this page after an email sign-in, and carry on. Without it they go to their dashboard. */
+  onDone?: () => void;
 }
 
 /** Two ways in: Google, or a 6-digit code by email. The first sign-in makes the account. */
-export default function SignIn({ google, email: knownEmail = '', name = '', problem = false }: SignInProps) {
+export default function SignIn({ google, email: knownEmail = '', name = '', problem = false, onDone }: SignInProps) {
   const router = useRouter();
   const [email, setEmail] = useState(knownEmail);
   const [code, setCode] = useState('');
@@ -60,6 +62,7 @@ export default function SignIn({ google, email: knownEmail = '', name = '', prob
     if (!sent) {
       if (await post('/api/referrals/code', { email })) setSent(true);
     } else if (await post('/api/referrals/verify', { email, code, name })) {
+      if (onDone) return onDone();
       router.push(REFERRAL.paths.dashboard);
       router.refresh();
     }

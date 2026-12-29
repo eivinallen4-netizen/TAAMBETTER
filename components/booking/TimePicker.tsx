@@ -46,6 +46,8 @@ interface Props {
   linkToken?: string;
   /** The private token of a booking being moved. */
   rescheduleToken?: string;
+  /** The referral link they came in on, so whoever sent them gets the credit. */
+  refCode?: string;
   onBooked?: (call: BookedCall) => void;
   /** Shown under the confirmation: whatever comes next on this page. */
   after?: ReactNode;
@@ -111,7 +113,7 @@ const CallUs = () => (
   <a href={BUSINESS.phoneHref} className="underline underline-offset-4">call {BUSINESS.phone}</a>
 );
 
-export default function TimePicker({ slug = BOOKING_PATH.split('/').pop()!, person, source = 'typed', linkToken, rescheduleToken, onBooked, after }: Props) {
+export default function TimePicker({ slug = BOOKING_PATH.split('/').pop()!, person, source = 'typed', linkToken, rescheduleToken, refCode, onBooked, after }: Props) {
   const ownZone = useBrowserZone();
   const [pickedZone, setPickedZone] = useState('');
   const zone = pickedZone || ownZone;
@@ -218,6 +220,7 @@ export default function TimePicker({ slug = BOOKING_PATH.split('/').pop()!, pers
           source={source}
           linkToken={linkToken}
           rescheduleToken={rescheduleToken}
+        refCode={refCode}
           onBack={() => show('')}
           onTaken={(message) => {
             setNotice(message);
@@ -319,7 +322,7 @@ export default function TimePicker({ slug = BOOKING_PATH.split('/').pop()!, pers
 }
 
 function Confirm({
-  info, slug, time, zone, person, source, linkToken, rescheduleToken, onBack, onTaken, onBooked,
+  info, slug, time, zone, person, source, linkToken, rescheduleToken, refCode, onBack, onTaken, onBooked,
 }: {
   info: Slots;
   slug: string;
@@ -329,6 +332,7 @@ function Confirm({
   source: 'link' | 'remembered' | 'typed';
   linkToken?: string;
   rescheduleToken?: string;
+  refCode?: string;
   onBack: () => void;
   onTaken: (message: string) => void;
   onBooked: (call: BookedCall) => void;
@@ -374,6 +378,7 @@ function Confirm({
           ...(typed ? { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() } : { name: form.name.trim(), remembered: source === 'remembered' }),
           link_token: linkToken,
           reschedule_token: rescheduleToken,
+          ref_code: refCode,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; manage_token?: string; booking?: Omit<BookedCall, 'manage_token'> };

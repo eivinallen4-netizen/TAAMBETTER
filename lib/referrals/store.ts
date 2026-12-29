@@ -40,10 +40,12 @@ const toLink = (r: Row): RefLink => ({
   referrals: Number(r.referrals ?? 0),
 });
 
-const MAX_LINKS = 50;
+const MAX_LINKS = 500;
 
-/** Makes a link like /r/theo4821. Null when the person already has the most links allowed. */
-export async function createLink(db: Db, account: Account, label: string, products: string[]): Promise<RefLink | null> {
+/** A link like /r/theo4821 for whoever they name: the same name gets the same link. Null when the person already has the most links allowed. */
+export async function createLink(db: Db, account: Account, label: string): Promise<RefLink | null> {
+  const same = label ? await db.execute({ sql: 'SELECT * FROM taam_ref_links WHERE account_id = ? AND lower(label) = lower(?) ORDER BY created_at DESC LIMIT 1', args: [account.id, label] }) : null;
+  if (same?.rows[0]) return toLink(same.rows[0] as unknown as Row);
   const count = await db.execute({ sql: 'SELECT COUNT(*) AS n FROM taam_ref_links WHERE account_id = ?', args: [account.id] });
   if (Number(count.rows[0]?.n) >= MAX_LINKS) return null;
   const stem = firstName(account.name).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14) || 'taam';
@@ -52,18 +54,18 @@ export async function createLink(db: Db, account: Account, label: string, produc
     const code = `${stem}${randomInt(1000, 1_000_000)}`;
     const made = await db.execute({
       sql: 'INSERT OR IGNORE INTO taam_ref_links (id, account_id, code, label, products, created_at) VALUES (?, ?, ?, ?, ?, ?)',
-      args: [id, account.id, code, label, products.join(','), now()],
+      args: [id, account.id, code, label, '', now()],
     });
-    if (made.rowsAffected) return { id, code, label, products, clicks: 0, referrals: 0 };
+    if (made.rowsAffected) return { id, code, label, products: [], clicks: 0, referrals: 0 };
   }
   throw new Error('Could not make a referral link');
 }
 
 /** A live link and who it belongs to. Null for unknown codes and for paused people. */
-export async function findLink(code: string): Promise<{ id: string; code: string; products: string[]; account: Pick<Account, 'id' | 'email' | 'name' | 'phone'> } | null> {
+export async function findLink(code: string): Promise<{ id: string; code: string; label: string; referrals: number; products: string[]; account: Pick<Account, 'id' | 'email' | 'name' | 'phone'> } | null> {
   if (!CODE_RE.test(code)) return null;
   const found = await (await refDb()).execute({
-    sql: `SELECT l.id, l.code, l.products, a.id AS account_id, a.email, a.name, a.phone
+    sql: `SELECT l.id, l.code, l.label, l.products, (SELECT COUNT(*) FROM taam_referrals r WHERE r.link_id = l.id) AS referrals, a.id AS account_id, a.email, a.name, a.phone
           FROM taam_ref_links l JOIN taam_ref_accounts a ON a.id = l.account_id WHERE l.code = ? AND a.status = 'active'`,
     args: [code],
   });
@@ -72,6 +74,8 @@ export async function findLink(code: string): Promise<{ id: string; code: string
   return {
     id: str(r.id),
     code: str(r.code),
+    label: str(r.label),
+    referrals: Number(r.referrals ?? 0),
     products: cleanProducts(str(r.products)),
     account: { id: str(r.account_id), email: str(r.email), name: str(r.name), phone: str(r.phone) },
   };

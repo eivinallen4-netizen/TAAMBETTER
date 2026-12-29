@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { linkInfo, rememberedPhone, upcomingCallFor } from '@/lib/crm-site/booking';
-import { currentAccount } from '@/lib/referrals/auth';
+import { currentAccount, googleConfigured } from '@/lib/referrals/auth';
 import { REFERRAL } from '@/lib/referrals/program';
 import { loadDashboard } from '@/lib/referrals/store';
 import { SITE_URL } from '@/lib/site-url';
@@ -25,6 +25,7 @@ export default async function ReferDashboard() {
       call={call}
       booking={link && !link.booked ? { token: link.token, slug: link.slug, person: link.known } : null}
       site={SITE_URL}
+      google={googleConfigured()}
     />
   );
 }
