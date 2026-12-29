@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Logo from '@/components/editorial/Logo';
 import Mascot from '@/components/editorial/Mascot';
 import { crm } from '@/crm';
+import { linkInfo } from '@/lib/crm-site/booking';
 import CallBooking from './CallBooking';
 
 // The page an appointment setter sends a prospect. Made for their business, and the only thing on
@@ -49,6 +50,9 @@ export default async function CallPage({ params }: { params: Promise<{ token: st
     status: String(row.status ?? ''),
     call_start: row.call_start == null ? null : String(row.call_start),
   };
+
+  // Who the calendar is for, so it never asks.
+  const info = link.status === 'booked' ? null : await linkInfo(token);
 
   const logoValue = String(row.logo ?? '');
   const logo = LOGO_RE.test(logoValue) ? logoValue : '';
@@ -118,6 +122,8 @@ export default async function CallPage({ params }: { params: Promise<{ token: st
           <CallBooking
             token={token}
             initial={link.status === 'booked' ? { callStart: link.call_start } : null}
+            slug={info?.slug}
+            person={info?.known}
           />
         </div>
       </section>

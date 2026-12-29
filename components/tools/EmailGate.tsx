@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { FreeTool } from '@/app/lib/tools';
+import SpamTrap from '@/components/SpamTrap';
 import Mascot from '@/components/editorial/Mascot';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -200,17 +201,7 @@ export default function EmailGate({ tool, summary, website, report, teaser, chil
               placeholder="you@business.com"
             />
           </label>
-          {/* Honeypot for bots; hidden from people and assistive tech. */}
-          <input
-            type="text"
-            name="company_fax"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            value={trap}
-            onChange={(e) => setTrap(e.target.value)}
-            className="absolute -left-[9999px] h-0 w-0 opacity-0"
-          />
+          <SpamTrap value={trap} onChange={setTrap} />
           {error && (
             <p id="gate-error" role="alert" className="font-semibold text-taam-orange">
               {error}

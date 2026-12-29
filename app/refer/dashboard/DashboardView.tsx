@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { isPlausiblePhone } from '@/app/lib/cta';
+import CallTime from '@/components/booking/CallTime';
+import TimePicker, { type Person } from '@/components/booking/TimePicker';
 import Arrow from '@/components/editorial/Arrow';
 import Mascot from '@/components/editorial/Mascot';
 import ProductPicker from '@/components/referrals/ProductPicker';
@@ -65,8 +67,8 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
-function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
-  const [form, setForm] = useState({ name: me.name, phone: me.phone, payout_method: me.payout_method });
+function ProfileForm({ me, typedPhone, onDone }: { me: Me; typedPhone: string; onDone: () => void }) {
+  const [form, setForm] = useState({ name: me.name, phone: me.phone || typedPhone, payout_method: me.payout_method });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const ready = form.name.trim() && isPlausiblePhone(form.phone) && form.payout_method;
@@ -149,9 +151,22 @@ function LinkMaker({ onMade }: { onMade: (link: RefLink) => void }) {
   );
 }
 
-export default function DashboardView({ account: me, data, site }: { account: Me; data: Dashboard; site: string }) {
+interface Props {
+  account: Me;
+  /** The number they gave on a form here, to start their details with. */
+  typedPhone: string;
+  data: Dashboard;
+  /** Their own next call with us. */
+  call: { manage_token: string; start_at: string } | null;
+  /** Their own call, still to be booked. */
+  booking: { token: string; slug: string; person: Person } | null;
+  site: string;
+}
+
+export default function DashboardView({ account: me, typedPhone, data, call, booking, site }: Props) {
   const router = useRouter();
   const incomplete = !me.name || !me.phone || !me.payout_method;
+  const [booked, setBooked] = useState(false);
   const [editing, setEditing] = useState(false);
   const [fresh, setFresh] = useState<RefLink | null>(null);
   const urlOf = (l: RefLink) => `${site}/r/${l.code}`;
@@ -181,13 +196,12 @@ export default function DashboardView({ account: me, data, site }: { account: Me
             </button>
           </div>
           {me.status !== 'active' && <p className="mt-8 rounded-2xl bg-taam-orange px-6 py-4 font-semibold">Your account is paused, so your links are off. Call us at {BUSINESS.phone}.</p>}
-          {data.own && !data.own.booked && data.own.booking_url && (
-            <p className="mt-8 rounded-2xl bg-white px-6 py-4 font-semibold text-taam-near-black">
-              Your own call with us isn&apos;t booked yet.{' '}
-              <Link href={data.own.booking_url} className="font-extrabold underline underline-offset-4">Pick a time</Link>
+          {call && (
+            <p className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 rounded-2xl bg-white px-6 py-4 font-semibold text-taam-near-black">
+              <span>Your call with us: <CallTime iso={call.start_at} className="font-extrabold" /></span>
+              <Link href={`/c/booking/${call.manage_token}`} className="font-extrabold underline underline-offset-4">Change or cancel</Link>
             </p>
           )}
-          {data.own?.booked && <p className="mt-8 rounded-2xl bg-white px-6 py-4 font-semibold text-taam-near-black">Your own call with us is booked. Need to move it? Call {BUSINESS.phone}.</p>}
           <dl className="mt-12 grid grid-cols-1 border-t-2 rule sm:grid-cols-3">
             {money.map((m, i) => (
               <div key={m.label} className="flex items-baseline justify-between gap-4 border-b-2 rule py-5 sm:block sm:border-b-0 sm:py-8">
@@ -199,12 +213,23 @@ export default function DashboardView({ account: me, data, site }: { account: Me
         </div>
       </section>
 
-      <section className="tone-orange">
+      {booking && (
+        <section className="tone-orange">
+          <div className="gutter grid grid-cols-12 gap-x-6 gap-y-10 py-16 md:py-24">
+            <h2 className="display display-md col-span-12 lg:col-span-4">{booked ? 'You’re booked.' : 'Pick a time for your call.'}</h2>
+            <div className="col-span-12 lg:col-span-7 lg:col-start-6">
+              <TimePicker slug={booking.slug} person={booking.person} source="link" linkToken={booking.token} onBooked={() => setBooked(true)} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={booking ? 'tone-ink' : 'tone-orange'}>
         <div className="gutter py-16 md:py-24">
           {incomplete || editing ? (
             <div className="max-w-3xl">
               <h2 className="display display-md mb-10">{incomplete ? 'First, how do we pay you?' : 'Your details'}</h2>
-              <ProfileForm me={me} onDone={() => { setEditing(false); router.refresh(); }} />
+              <ProfileForm me={me} typedPhone={typedPhone} onDone={() => { setEditing(false); router.refresh(); }} />
             </div>
           ) : (
             <div className="grid grid-cols-12 gap-x-6 gap-y-12">
@@ -233,7 +258,7 @@ export default function DashboardView({ account: me, data, site }: { account: Me
         </div>
       </section>
 
-      <section className="tone-ink">
+      <section className={booking ? 'tone-orange' : 'tone-ink'}>
         <div className="gutter grid gap-20 py-16 md:py-24">
           <div>
             <h2 className="display display-md mb-8">Who you sent.</h2>

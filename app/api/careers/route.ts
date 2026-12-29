@@ -1,3 +1,4 @@
+import { looksLikeBot } from '@/lib/spam';
 import { randomUUID } from 'crypto';
 import type { NextRequest } from 'next/server';
 import { createClient } from '@libsql/client';
@@ -62,11 +63,10 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
   }
 
-  // Bots: the hidden field got filled, or the whole form was "written" in a blink. Answer like it worked.
-  const elapsedMs = typeof body.elapsed_ms === 'number' ? body.elapsed_ms : null;
-  if (str(body.company_fax, 200) || (elapsedMs !== null && elapsedMs < MIN_HUMAN_FILL_MS)) {
-    logger.warn('Career application bot submission dropped', { clientIp, elapsedMs });
-    return Response.json({ success: true });
+  const bot = looksLikeBot(body.company_fax, body.elapsed_ms, MIN_HUMAN_FILL_MS);
+  if (bot) {
+    logger.warn('Career application stopped by the spam check', { clientIp, trap: Boolean(body.company_fax), elapsedMs: body.elapsed_ms });
+    return bot;
   }
 
   const role = getRole(str(body.role, 60));

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   TrendingDown,
   Smartphone,
@@ -28,9 +29,11 @@ import {
   type QualifierOption,
 } from '../../lib/cta';
 import SmsConsent from '../SmsConsent';
+import { useMyDetails } from '@/components/referrals/useMyDetails';
 import type { ContactFormPrefill } from './ContactFormProvider';
 import Arrow from '@/components/editorial/Arrow';
-import { BOOKING_PATH } from '@/lib/brand-email';
+import SpamTrap from '@/components/SpamTrap';
+import TimePicker, { type Person } from '@/components/booking/TimePicker';
 
 type Step = 1 | 2 | 3 | 4 | 'confirmation';
 const TOTAL_STEPS = 4;
@@ -96,14 +99,16 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
     ...emptyFormState,
     biggestChallenge: prefill?.challenge ?? '',
   }));
+  // Signed in? Their name, email and phone are already in the boxes.
+  useMyDetails((me) => setForm((prev) => ({ ...prev, name: prev.name || me.name || '', email: prev.email || me.email || '', phone: prev.phone || me.phone || '' })));
   const [dirty, setDirty] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [sourcePage] = useState(() => (typeof window !== 'undefined' ? window.location.pathname : ''));
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [fit, setFit] = useState<LeadFit>('possible');
-  // Their own booking link (their details already filled in), from the final submit.
-  const [bookingUrl, setBookingUrl] = useState<string | null>(null);
+  // Their own booking link, from the final submit: the call they book lands on their record.
+  const [bookingToken, setBookingToken] = useState<string | undefined>();
   const dialogRef = useRef<HTMLDivElement>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const partialSent = useRef(false);
@@ -115,6 +120,13 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
     : CHALLENGE_TO_SERVICE[form.biggestChallenge]
       ? [CHALLENGE_TO_SERVICE[form.biggestChallenge]]
       : [];
+
+  // Followed a link to another page of the site ("Change or cancel")? The form gets out of the way.
+  const pathname = usePathname();
+  const openedOn = useRef(pathname);
+  useEffect(() => {
+    if (pathname !== openedOn.current) onClose();
+  }, [pathname, onClose]);
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -225,13 +237,19 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(buildPayload(true)),
       });
+      if (res.status === 422) {
+        // The spam check. Empty its hidden box so sending again works.
+        setForm((prev) => ({ ...prev, companyFax: '' }));
+        setSubmitError('That didn’t go through. Press send one more time.');
+        return;
+      }
       if (!res.ok) throw new Error('Submission failed');
       const data = await res.json().catch(() => ({}));
       setFit(
         data.lead_fit ??
           scoreLeadFit({ stage: form.businessStage, budget: form.budget, timeline: form.timeline, role: form.role }),
       );
-      if (typeof data.booking_url === 'string' && data.booking_url.startsWith('/c/book/')) setBookingUrl(data.booking_url);
+      setBookingToken(typeof data.booking_url === 'string' ? data.booking_url.split('/c/book/')[1] : undefined);
       setStep('confirmation');
     } catch {
       setSubmitError('Something went wrong sending that. Mind trying again?');
@@ -294,6 +312,20 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
         </div>
       </div>
 
+      {/* Outside the form below: the calendar has its own. */}
+      {step === 'confirmation' && (
+        <div className="mx-auto max-w-3xl px-6 py-14 md:py-20">
+          <Confirmation
+            person={{ name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() }}
+            businessName={form.businessName.trim()}
+            fit={fit}
+            preLaunch={form.businessStage === 'pre_launch'}
+            bookingToken={bookingToken}
+            onClose={onClose}
+          />
+        </div>
+      )}
+      {step !== 'confirmation' && (
       <form className="relative max-w-3xl mx-auto px-6 py-14 md:py-20" onSubmit={handleSubmit} noValidate>
         {stepNumber && (
           // Above the heading on smaller screens; out in the empty right margin on wide ones.
@@ -369,48 +401,36 @@ export default function ContactFormModal({ prefill, onClose }: ContactFormModalP
         {step === 4 && (
           <StepContactInfo form={form} onChange={updateField} onEmailBlur={savePartial} submitError={submitError} />
         )}
-        {step === 'confirmation' && (
-          <Confirmation
-            name={form.name}
-            businessName={form.businessName.trim()}
-            fit={fit}
-            preLaunch={form.businessStage === 'pre_launch'}
-            bookingUrl={bookingUrl}
-            onClose={onClose}
-          />
-        )}
+        <div className="flex items-center justify-between mt-12">
+          {step !== 1 ? (
+            <button type="button" onClick={goBack} className="eyebrow link-line py-3">
+              ← Back
+            </button>
+          ) : (
+            <span />
+          )}
 
-        {step !== 'confirmation' && (
-          <div className="flex items-center justify-between mt-12">
-            {step !== 1 ? (
-              <button type="button" onClick={goBack} className="eyebrow link-line py-3">
-                ← Back
-              </button>
-            ) : (
-              <span />
-            )}
-
-            {step === 4 ? (
-              <button
-                type="submit"
-                disabled={!step4Valid || submitting}
-                className="btn btn-solid disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
-              >
-                {submitting ? 'Sending…' : <>Send it <Arrow /></>}
-              </button>
-            ) : (
-              <button
-                type="button"
-                disabled={!currentValid}
-                onClick={goNext}
-                className="btn btn-solid disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
-              >
-                Next <Arrow dir="right" />
-              </button>
-            )}
-          </div>
-        )}
+          {step === 4 ? (
+            <button
+              type="submit"
+              disabled={!step4Valid || submitting}
+              className="btn btn-solid disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
+            >
+              {submitting ? 'Sending…' : <>Send it <Arrow /></>}
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={!currentValid}
+              onClick={goNext}
+              className="btn btn-solid disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
+            >
+              Next <Arrow dir="right" />
+            </button>
+          )}
+        </div>
       </form>
+      )}
 
       {showExitConfirm && (
         <div className="fixed inset-0 z-[110] bg-black/60 flex items-center justify-center px-6">
@@ -569,18 +589,7 @@ function StepContactInfo({
           </li>
         ))}
       </ol>
-      {/* Honeypot — off-screen and skipped by keyboard and screen readers; only bots fill it. */}
-      <div aria-hidden="true" className="sr-only">
-        <label htmlFor="cf-company-fax">Company fax</label>
-        <input
-          id="cf-company-fax"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={form.companyFax}
-          onChange={(e) => onChange('companyFax', e.target.value)}
-        />
-      </div>
+      <SpamTrap value={form.companyFax} onChange={(v) => onChange('companyFax', v)} />
       <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
         <div>
           <label className="block eyebrow mb-2" htmlFor="cf-name">Your name</label>
@@ -691,21 +700,22 @@ function StepContactInfo({
 }
 
 function Confirmation({
-  name,
+  person,
   businessName,
   fit,
   preLaunch,
-  bookingUrl,
+  bookingToken,
   onClose,
 }: {
-  name: string;
+  person: Person;
   businessName: string;
   fit: LeadFit;
   preLaunch: boolean;
-  bookingUrl: string | null;
+  bookingToken?: string;
   onClose: () => void;
 }) {
-  const firstName = name.trim().split(/\s+/)[0] || 'friend';
+  const [booked, setBooked] = useState(false);
+  const firstName = person.name.split(/\s+/)[0] || 'friend';
 
   if (fit === 'early') {
     return (
@@ -751,26 +761,23 @@ function Confirmation({
   // Qualified: book the call right here, on the schedule, while they want it most.
   const phone = siteContent.contact.phone;
   return (
-    <div className="text-center py-10">
-      <Mascot pose="phone" size={320} className="mascot-pop mx-auto mb-8 h-36 md:h-52 w-auto" />
-      <h2 className="display display-lg mb-6">Got it, {firstName}.</h2>
-      <p className="lede max-w-xl mx-auto mb-10">
-        Pick a time for a 30-minute video call. We&apos;ll show you what we&apos;d do first for{' '}
-        {businessName || 'your business'}.
-      </p>
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Link href={bookingUrl ?? BOOKING_PATH} onClick={onClose} className="btn btn-solid">
-          Pick a time <Arrow dir="right" />
-        </Link>
-      </div>
-      <p className="font-semibold max-w-xl mx-auto mt-8">
+    <div>
+      {booked ? (
+        <h2 className="display display-md mb-8">You&apos;re booked.</h2>
+      ) : (
+        <>
+          <h2 className="display display-md">Got it, {firstName}. Pick a time.</h2>
+          <p className="lede mt-4 mb-10">30 minutes, on video. We&apos;ll show you what we&apos;d do first for {businessName || 'your business'}.</p>
+        </>
+      )}
+      <TimePicker person={person} linkToken={bookingToken} onBooked={() => setBooked(true)} />
+      {!booked && <p className="mt-10 font-semibold">
         Rather talk now? Call{' '}
         <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="link-line">
           {phone}
         </a>
         .
-      </p>
-      <CloseLink onClose={onClose} />
+      </p>}
     </div>
   );
 }

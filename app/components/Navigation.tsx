@@ -56,12 +56,14 @@ export default function Navigation() {
     };
   }, [isOpen]);
 
-  if (pathname.startsWith('/admin') || pathname.startsWith('/onboarding/') || pathname.startsWith('/call/') || pathname.startsWith('/c/')) {
+  // Booking a call is part of the website; the other /c pages are the CRM's own screens.
+  const booking = /^\/c\/(meet|book|booking)\/./.test(pathname);
+  if (pathname.startsWith('/admin') || pathname.startsWith('/onboarding/') || pathname.startsWith('/call/') || (pathname.startsWith('/c/') && !booking)) {
     return null;
   }
 
   // Ad landing pages and referral links: logo only, so visitors aren't pulled off the page.
-  if (pathname === '/score' || pathname.startsWith('/r/')) {
+  if (pathname === '/score' || booking || pathname.startsWith('/r/')) {
     return (
       <header className="absolute inset-x-0 top-0 z-50">
         <div className="gutter flex h-20 items-center text-white">

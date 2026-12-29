@@ -1,5 +1,6 @@
 import { after, NextRequest } from 'next/server';
 import { saveWebsiteLead } from '@/lib/crm-site/leads';
+import { rememberPerson } from '@/lib/crm-site/booking';
 import { createRateLimiter, handleRateLimit } from '@/lib/ratelimit';
 import { getClientIp } from '@/lib/logger';
 import { FREE_TOOLS, type FreeTool } from '@/app/lib/tools';
@@ -53,7 +54,7 @@ export async function POST(request: NextRequest) {
   const summary = str(body.summary, 1800);
 
   try {
-    await saveWebsiteLead({
+    const saved = await saveWebsiteLead({
       name,
       email,
       message: `[Free tool: ${tool.name}] ${summary}`,
@@ -62,6 +63,7 @@ export async function POST(request: NextRequest) {
       services_interested: tool.services,
       website,
     });
+    await rememberPerson(saved.id, { name, email });
   } catch (err) {
     // Never hold the visitor's report hostage to a database hiccup.
     console.error('Tool lead write failed:', err);

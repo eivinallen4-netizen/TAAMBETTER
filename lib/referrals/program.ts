@@ -107,3 +107,6 @@ export const PAYOUT_METHODS = [
   { value: 'cash', label: 'Cash' },
 ] as const;
 export const payoutLabel = (v: string) => PAYOUT_METHODS.find((m) => m.value === v)?.label ?? '';
+
+/** Readable by the page (holds no secret), so the top bar can say "Your referrals" without a request. */
+export const SIGNED_IN_HINT = 'taam_ref_in';

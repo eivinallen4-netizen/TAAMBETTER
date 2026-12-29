@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import SpamTrap from '@/components/SpamTrap';
 import Arrow from '@/components/editorial/Arrow';
 import Mascot from '@/components/editorial/Mascot';
 import SmsConsent from '@/app/components/SmsConsent';
@@ -376,7 +377,7 @@ export default function CallFlowScore({ trade, hotLeadPromise }: { trade: string
                 </ol>
                 <form onSubmit={submitCap} noValidate className="mt-10">
                   {/* Honeypot: hidden from people, filled by bots. */}
-                  <input type="text" name="company_fax" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="hidden" aria-hidden="true" />
+                  <SpamTrap value={honeypot} onChange={setHoneypot} />
                   {cap === 1 && (
                     <Field id="email" label="Where should we send your plan?">
                       <input ref={fieldRef} id="email" type="email" inputMode="email" autoComplete="email" placeholder="you@yourcompany.com" value={email} onChange={(e) => setEmail(e.target.value)} className={INPUT} aria-invalid={Boolean(error)} aria-describedby={error ? 'form-err' : undefined} />

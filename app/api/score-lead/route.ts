@@ -1,5 +1,6 @@
 import { after, type NextRequest } from 'next/server';
 import { saveWebsiteLead } from '@/lib/crm-site/leads';
+import { rememberPerson } from '@/lib/crm-site/booking';
 import { createRateLimiter, handleRateLimit } from '@/lib/ratelimit';
 import { getClientIp, logger } from '@/lib/logger';
 import { renderBrandEmail, sendBrandEmail } from '@/lib/brand-email';
@@ -117,6 +118,7 @@ export async function POST(request: NextRequest) {
       SCORE_SOURCE
     );
     leadId = saved.id;
+    await rememberPerson(leadId, { name: `${firstName} ${lastName}`, email, phone: step === 'complete' ? formatPhone(phoneDigits) : '' });
   } catch (err) {
     // Never hold the visitor's results hostage to a database hiccup.
     logger.error('Score lead write failed', { error: err instanceof Error ? err.message : String(err), step });

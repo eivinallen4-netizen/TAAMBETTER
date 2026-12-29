@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import SmsConsent from '@/app/components/SmsConsent';
 import { isPlausiblePhone } from '@/app/lib/cta';
+import SpamTrap from '@/components/SpamTrap';
+import PickAndBook from '@/components/booking/PickAndBook';
 import Arrow from '@/components/editorial/Arrow';
 import Mascot from '@/components/editorial/Mascot';
 import ProductPicker from '@/components/referrals/ProductPicker';
 import SignIn from '@/components/referrals/SignIn';
-import { BOOKING_PATH } from '@/lib/brand-email';
+import { useMyDetails } from '@/components/referrals/useMyDetails';
 import { BUSINESS } from '@/lib/business';
 
 const inputClass =
@@ -23,11 +25,13 @@ const FIELDS = [
 
 export default function ReferralForm({ code, from, products: picked, google }: { code: string; from: string; products: string[]; google: boolean }) {
   const [form, setForm] = useState({ name: '', business_name: '', email: '', phone: '', message: '', company_fax: '' });
+  // Signed in? Their details are already in the boxes.
+  useMyDetails((me) => setForm((f) => ({ ...f, name: f.name || me.name || '', email: f.email || me.email || '', phone: f.phone || me.phone || '' })));
   const [products, setProducts] = useState(picked);
   const [sms, setSms] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [done, setDone] = useState<{ booking: string } | null>(null);
+  const [done, setDone] = useState<{ token?: string } | null>(null);
   const openedAt = useRef(0);
 
   // Counts the open and remembers who sent them, from a real browser only.
@@ -50,8 +54,10 @@ export default function ReferralForm({ code, from, products: picked, google }: {
         body: JSON.stringify({ ...form, products, code, sms_consent: sms, elapsed_ms: Date.now() - openedAt.current }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; booking_url?: string };
+      // An answer of 422 is the spam check. Empty its hidden box so sending again works.
+      if (res.status === 422) setForm((f) => ({ ...f, company_fax: '' }));
       if (!res.ok) throw new Error(data.error);
-      setDone({ booking: data.booking_url?.startsWith('/c/book/') ? data.booking_url : BOOKING_PATH });
+      setDone({ token: data.booking_url?.split('/c/book/')[1] });
       window.scrollTo({ top: 0 });
     } catch (err) {
       setError((err as Error).message || 'Something went wrong sending that. Mind trying again?');
@@ -61,23 +67,21 @@ export default function ReferralForm({ code, from, products: picked, google }: {
   }
 
   if (done) {
+    const person = { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() };
     return (
-      <section className="tone-orange">
-        <div className="gutter grid min-h-svh grid-cols-12 items-center gap-x-6 gap-y-16 pt-28 pb-20">
-          <div className="col-span-12 lg:col-span-7">
-            <Mascot pose="phone" size={256} className="mascot-pop mb-8 h-36 w-auto md:h-48" />
-            <h1 className="display display-lg">Now pick a time.</h1>
-            <p className="lede mt-6 max-w-lg">30 minutes, on video. We&apos;ll show you what we&apos;d do first for {form.business_name.trim()}.</p>
-            <Link href={done.booking} className="btn btn-solid mt-8">Book your call <Arrow dir="right" /></Link>
-            <p className="mt-8 font-semibold">Rather talk now? <a href={BUSINESS.phoneHref} className="underline underline-offset-4">Call {BUSINESS.phone}</a>.</p>
+      <PickAndBook
+        title="Now pick a time."
+        person={person}
+        linkToken={done.token}
+        below={<p className="mt-10 font-semibold">Rather talk now? <a href={BUSINESS.phoneHref} className="underline underline-offset-4">Call {BUSINESS.phone}</a>.</p>}
+        after={
+          <div className="mt-14 border-t-2 rule pt-10">
+            <h2 className="display display-sm mb-4">Keep it all in one place.</h2>
+            <p className="mb-8 max-w-md font-medium leading-snug">Make your account to see your call, and get paid when you send us someone too.</p>
+            <SignIn google={google} email={person.email} name={person.name} />
           </div>
-          <div className="col-span-12 border-t-2 rule pt-12 lg:col-span-4 lg:col-start-9 lg:border-t-0 lg:pt-0">
-            <h2 className="display display-sm mb-4">Make your account</h2>
-            <p className="mb-8 font-medium leading-snug">Come back to pick your time later, and get paid when you send us someone too.</p>
-            <SignIn google={google} email={form.email.trim()} name={form.name.trim()} />
-          </div>
-        </div>
-      </section>
+        }
+      />
     );
   }
 
@@ -93,11 +97,7 @@ export default function ReferralForm({ code, from, products: picked, google }: {
         </div>
         <form onSubmit={submit} noValidate className="col-span-12 lg:col-span-6 lg:col-start-7">
           <ProductPicker legend="What do you need?" value={products} onChange={setProducts} />
-          {/* Hidden from people; only bots fill it. */}
-          <div aria-hidden="true" className="sr-only">
-            <label htmlFor="rf-fax">Company fax</label>
-            <input id="rf-fax" tabIndex={-1} autoComplete="off" value={form.company_fax} onChange={(e) => setForm({ ...form, company_fax: e.target.value })} />
-          </div>
+          <SpamTrap value={form.company_fax} onChange={(company_fax) => setForm({ ...form, company_fax })} />
           <div className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {FIELDS.map((f) => (
               <div key={f.key}>

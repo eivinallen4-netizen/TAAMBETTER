@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import SpamTrap from '@/components/SpamTrap';
 import Arrow from '@/components/editorial/Arrow';
 import { EXPERIENCE_OPTIONS } from '@/app/lib/careers';
 
@@ -47,6 +48,12 @@ export default function ApplicationForm({ role, roleTitle, linkLabel, proofLabel
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, role, elapsed_ms: Date.now() - startedAt }),
       });
+      if (res.status === 422) {
+        // The spam check. Empty its hidden box so sending again works.
+        setForm((f) => ({ ...f, company_fax: '' }));
+        setError('That didn’t go through. Press send one more time.');
+        return;
+      }
       if (!res.ok) throw new Error('Submission failed');
       setDone(true);
     } catch {
@@ -120,11 +127,7 @@ export default function ApplicationForm({ role, roleTitle, linkLabel, proofLabel
         <textarea id="why" rows={3} value={form.why} onChange={set('why')} className={`${inputClass} resize-y`} placeholder="A few lines is plenty." />
       </Field>
 
-      {/* Honeypot: hidden from people, bots fill it in. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="company_fax">Company fax</label>
-        <input id="company_fax" type="text" tabIndex={-1} autoComplete="off" value={form.company_fax} onChange={set('company_fax')} />
-      </div>
+      <SpamTrap value={form.company_fax} onChange={(company_fax) => setForm((f) => ({ ...f, company_fax }))} />
 
       {error && <p className="inline-block rounded-lg bg-taam-near-black px-4 py-3 text-sm font-semibold">{error}</p>}
 

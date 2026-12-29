@@ -1,3 +1,5 @@
+import { rememberPerson } from '@/lib/crm-site/booking';
+import { looksLikeBot } from '@/lib/spam';
 import { randomUUID } from 'crypto';
 import type { NextRequest } from 'next/server';
 import { bookingLinkFor, saveWebsiteLead } from '@/lib/crm-site/leads';
@@ -89,14 +91,11 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'Invalid JSON' }, { status: 400 });
   }
 
-  // Bots: a hidden field humans never see got filled, or four steps were "completed" in a blink.
-  // Answer like it worked so they don't learn to dodge it, but save nothing.
-  const honeypot = typeof body.company_fax === 'string' ? body.company_fax.trim() : '';
-  const elapsedMs = typeof body.elapsed_ms === 'number' ? body.elapsed_ms : null;
   const isFinalSubmit = body.final === true;
-  if (honeypot || (isFinalSubmit && elapsedMs !== null && elapsedMs < MIN_HUMAN_FILL_MS)) {
-    logger.warn('Contact form bot submission dropped', { clientIp, honeypot: Boolean(honeypot), elapsedMs });
-    return Response.json({ success: true, completion_status: 'complete', lead_fit: 'possible' });
+  const bot = looksLikeBot(body.company_fax, isFinalSubmit ? body.elapsed_ms : null, MIN_HUMAN_FILL_MS);
+  if (bot) {
+    logger.warn('Contact form stopped by the spam check', { clientIp, trap: Boolean(body.company_fax), elapsedMs: body.elapsed_ms });
+    return bot;
   }
 
   const name = typeof body.name === 'string' ? body.name.trim() : '';
@@ -166,6 +165,8 @@ export async function POST(request: NextRequest) {
   if (!tursoResult.success) {
     console.error('Turso write failed:', tursoResult.error);
   }
+
+  if (tursoResult.contactId && EMAIL_RE.test(email)) await rememberPerson(tursoResult.contactId, { name, email, phone });
 
   // A qualified lead books the call on the confirmation screen. They just gave us their name,
   // email and phone, so they get their own booking link: the schedule already knows who they are

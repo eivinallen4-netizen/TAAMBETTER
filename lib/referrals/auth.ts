@@ -2,6 +2,7 @@ import { createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from 
 import { cookies } from 'next/headers';
 import type { OpContext } from '@taam/crm/server';
 import { crm } from '@/crm';
+import { SIGNED_IN_HINT } from '@/lib/referrals/program';
 import { SITE_URL } from '@/lib/site-url';
 
 // Sign-in for the referral program: a 6-digit code by email, or Google. The same two ways the CRM
@@ -11,8 +12,6 @@ import { SITE_URL } from '@/lib/site-url';
 type Db = OpContext['db'];
 
 const SESSION_COOKIE = 'taam_ref_session';
-/** Readable by the page (holds no secret), so the top bar can say "Your referrals" without a request. */
-export const SIGNED_IN_HINT = 'taam_ref_in';
 const SESSION_DAYS = 60;
 export const GOOGLE_STATE_COOKIE = 'taam_ref_google_state';
 

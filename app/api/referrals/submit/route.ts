@@ -2,9 +2,11 @@ import type { NextRequest } from 'next/server';
 import { isDisposableEmail, isPlausiblePhone, MIN_HUMAN_FILL_MS } from '@/app/lib/cta';
 import { smsConsentRecord } from '@/app/lib/legal';
 import { bookingLinkFor, saveWebsiteLead } from '@/lib/crm-site/leads';
+import { rememberPerson } from '@/lib/crm-site/booking';
 import { getClientIp, logger } from '@/lib/logger';
 import { createRateLimiter, handleRateLimit } from '@/lib/ratelimit';
 import { isEmail, normalizeEmail } from '@/lib/referrals/auth';
+import { looksLikeBot } from '@/lib/spam';
 import { cleanProducts, productLabel, REFERRAL_PRODUCTS } from '@/lib/referrals/program';
 import { attachReferral, findLink } from '@/lib/referrals/store';
 
@@ -16,9 +18,10 @@ export async function POST(request: NextRequest) {
   const limit = limiter(request, `ref-submit:${getClientIp(request.headers)}`);
   if (!limit.allowed) return handleRateLimit(limit.resetTime!);
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
-  // Bots: a hidden field got filled, or the form was done in a blink. Look like it worked, save nothing.
-  if (text(body.company_fax, 100) || (typeof body.elapsed_ms === 'number' && body.elapsed_ms < MIN_HUMAN_FILL_MS / 2)) {
-    return Response.json({ ok: true });
+  const bot = looksLikeBot(body.company_fax, body.elapsed_ms, MIN_HUMAN_FILL_MS / 2);
+  if (bot) {
+    logger.warn('Referral form stopped by the spam check', { trap: Boolean(body.company_fax), elapsedMs: body.elapsed_ms });
+    return bot;
   }
 
   const name = text(body.name, 200);
@@ -56,6 +59,8 @@ export async function POST(request: NextRequest) {
     logger.error('Referral lead not saved', error);
     return Response.json({ error: 'Something went wrong sending that. Mind trying again?' }, { status: 500 });
   }
+
+  await rememberPerson(lead.id, { name, email, phone });
 
   let bookingUrl: string | undefined;
   try {
