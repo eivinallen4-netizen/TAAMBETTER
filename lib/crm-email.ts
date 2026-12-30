@@ -31,7 +31,7 @@ export function renderCrmEmail(m: MessageInput): { subject: string; html: string
         eyebrow: website ? 'Website onboarding' : 'Social media onboarding',
         title: m.firstName ? `You're in, ${m.firstName}.` : "You're in.",
         body: website
-          ? `Thanks for trusting us with ${biz}. Payment's done, so now we get to work.\n\nThis link is where you give us your current site, logins, domain, what you sell and where your reviews live. It takes a few minutes and saves as you go.`
+          ? `Thanks for trusting us with ${biz}. Payment's done, so now we get to work.\n\nThis link is where you give us everything we need to build your site right the first time: your goals, services, photos, logo, reviews and domain. Have your logo and photos handy. You don't have to finish in one go. It saves as you go, and if you're stuck on something, just tap "Not sure".`
           : `Thanks for trusting us with ${biz}. Payment's done, so now we get to work.\n\nThis link is where you add your social accounts and logins, what you sell and where your reviews live, so we can start posting. It takes a few minutes and saves as you go.`,
         mascot: 'wave',
         cta: { label: 'Start onboarding', url: m.link },

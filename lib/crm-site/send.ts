@@ -80,6 +80,8 @@ export function sendOperations(permission: string): Operation[] {
               message: input.note || undefined,
               paid: true,
               send_email: false,
+              // This email goes out from here, so tell the CRM to follow up on it (website forms only).
+              remind: true,
             },
             ctx
           );
