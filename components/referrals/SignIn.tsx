@@ -5,8 +5,11 @@ import { useRouter } from 'next/navigation';
 import Arrow from '@/components/editorial/Arrow';
 import { REFERRAL } from '@/lib/referrals/program';
 
-const inputClass =
-  'w-full px-0 py-3 bg-transparent border-0 border-b-2 border-white/50 focus:border-white outline-none text-white text-xl font-semibold placeholder-white/50 transition';
+/** A box you can't miss and a button a thumb can't miss, one under the other. */
+export const bigField =
+  'block w-full rounded-2xl border-0 bg-white px-5 py-5 text-center text-xl font-bold text-taam-near-black outline-none placeholder-black/55 focus-visible:ring-4 focus-visible:ring-taam-near-black';
+export const bigButton =
+  'btn w-full justify-center bg-taam-near-black !py-6 text-white hover:bg-white hover:text-taam-near-black disabled:opacity-60';
 
 /** Google's own mark, in its own colors, as their sign-in rules ask. */
 function GoogleMark() {
@@ -69,14 +72,14 @@ export default function SignIn({ google, email: knownEmail = '', name = '', prob
   }
 
   return (
-    <div className="w-full max-w-md text-left">
+    <div className="mx-auto w-full max-w-xl text-center">
       {google && !sent && (
         <>
           {/* A plain link: it leaves the site for Google. */}
-          <a href="/api/referrals/google" className="btn btn-solid w-full justify-center">
+          <a href="/api/referrals/google" className="btn btn-solid w-full justify-center !py-6">
             <GoogleMark /> Continue with Google
           </a>
-          <p className="my-6 flex items-center gap-4 text-sm font-semibold text-white/85 before:h-[2px] before:flex-1 before:bg-white/30 after:h-[2px] after:flex-1 after:bg-white/30">
+          <p className="my-5 flex items-center gap-4 text-sm font-semibold text-white/85 before:h-[2px] before:flex-1 before:bg-white/30 after:h-[2px] after:flex-1 after:bg-white/30">
             or use your email
           </p>
         </>
@@ -84,12 +87,12 @@ export default function SignIn({ google, email: knownEmail = '', name = '', prob
       <form onSubmit={submit} noValidate>
         {!sent ? (
           <>
-            <label className="block eyebrow mb-2" htmlFor="ref-email">Email</label>
-            <input id="ref-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="jane@business.com" />
+            <label className="sr-only" htmlFor="ref-email">Email</label>
+            <input id="ref-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={bigField} placeholder="Your email" />
           </>
         ) : (
           <>
-            <label className="block eyebrow mb-2" htmlFor="ref-code">6-digit code</label>
+            <label className="mb-3 block text-xl font-extrabold" htmlFor="ref-code">6-digit code</label>
             <input
               id="ref-code"
               inputMode="numeric"
@@ -99,19 +102,19 @@ export default function SignIn({ google, email: knownEmail = '', name = '', prob
               maxLength={7}
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className={`${inputClass} tracking-[0.3em] tabular-nums`}
+              className={`${bigField} !text-3xl tracking-[0.3em] tabular-nums`}
               placeholder="000000"
             />
             <p className="mt-3 text-sm font-semibold text-white/85">
               We sent it to {email}. It works for 10 minutes.{' '}
-              <button type="button" className="underline underline-offset-2" onClick={() => { setSent(false); setCode(''); setError(''); }}>
+              <button type="button" className="py-2 underline underline-offset-2" onClick={() => { setSent(false); setCode(''); setError(''); }}>
                 Use a different email
               </button>
             </p>
           </>
         )}
         {error && <p role="alert" className="mt-4 rounded-lg bg-taam-near-black px-4 py-3 text-sm font-semibold">{error}</p>}
-        <button type="submit" disabled={busy || (sent ? code.replace(/\D/g, '').length !== 6 : !email.trim())} className="btn btn-ghost mt-6 w-full justify-center disabled:opacity-50 disabled:pointer-events-none">
+        <button type="submit" disabled={busy || (sent ? code.replace(/\D/g, '').length !== 6 : !email.trim())} className={`${bigButton} mt-3 disabled:pointer-events-none`}>
           {busy ? 'One second…' : sent ? <>Sign in <Arrow dir="right" /></> : 'Email me a code'}
         </button>
       </form>

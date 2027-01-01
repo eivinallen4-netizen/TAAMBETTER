@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Arrow from '@/components/editorial/Arrow';
-import SignIn from '@/components/referrals/SignIn';
+import SignIn, { bigButton, bigField } from '@/components/referrals/SignIn';
 import { REFERRAL } from '@/lib/referrals/program';
 
 const DRAFT = 'taam_ref_draft';
@@ -31,7 +31,7 @@ export function CopyButton({ text, label, solid = false }: { text: string; label
   return (
     <button
       type="button"
-      className={`btn ${solid ? 'btn-solid' : 'btn-ghost'} !px-5 !py-3`}
+      className={`btn ${solid ? 'btn-solid' : 'btn-ghost'} justify-center !px-4 !py-4`}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -59,6 +59,8 @@ export default function SendReferral({ google, site, onDashboard = false }: { go
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const result = useRef<HTMLParagraphElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
 
   const make = useCallback(async (label: string) => {
     setBusy(true);
@@ -94,22 +96,25 @@ export default function SendReferral({ google, site, onDashboard = false }: { go
     void make(waiting);
   }, [make, onDashboard]);
 
+  // Each step takes the spot of the last one, so keep it in the middle of the screen.
   useEffect(() => {
-    if (step === 'link') result.current?.focus();
+    if (step === 'link') result.current?.focus({ preventScroll: true });
+    if (moved.current) box.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    moved.current = step !== 'ask';
   }, [step]);
 
   if (step === 'link') {
     return (
-      <div className="max-w-xl text-left">
-        <p ref={result} tabIndex={-1} className="text-2xl font-extrabold outline-none md:text-3xl">Send this to {who.trim()}.</p>
-        <p className="mt-4 break-all text-xl font-bold">{url.replace(/^https?:\/\/(www\.)?/, '')}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href={`sms:?&body=${encodeURIComponent(referralText(url))}`} className="btn btn-solid !px-5 !py-3 md:hidden">Text it</a>
+      <div ref={box} className="mx-auto max-w-xl text-center">
+        <p ref={result} tabIndex={-1} className="break-words text-2xl font-extrabold outline-none md:text-3xl">Send this to {who.trim()}.</p>
+        <p className="mt-4 break-all rounded-2xl bg-white px-4 py-5 text-lg font-bold text-taam-near-black">{url.replace(/^https?:\/\/(www\.)?/, '')}</p>
+        <a href={`sms:?&body=${encodeURIComponent(referralText(url))}`} className="btn mt-3 w-full justify-center bg-taam-near-black text-white md:hidden">Text it</a>
+        <div className="mt-3 grid grid-cols-2 gap-3">
           <CopyButton text={url} label="Copy link" />
-          <CopyButton text={referralText(url)} label="Copy a message" />
+          <CopyButton text={referralText(url)} label="Copy a text" />
         </div>
         <p className="mt-6 font-medium">It opens our calendar. They pick a time and they’re booked.</p>
-        <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-bold">
+        <p className="mt-4 flex flex-wrap justify-center gap-x-8 font-bold [&>*]:py-3">
           <button type="button" className="link-line" onClick={() => { setWho(''); setStep('ask'); }}>Send someone else</button>
           {!onDashboard && <Link href={REFERRAL.paths.dashboard} className="link-line">See your referrals</Link>}
         </p>
@@ -119,10 +124,10 @@ export default function SendReferral({ google, site, onDashboard = false }: { go
 
   if (step === 'signin') {
     return (
-      <div className="max-w-md text-left">
-        <p className="mb-6 text-xl font-extrabold">Sign in so we know who to pay.</p>
+      <div ref={box} className="mx-auto max-w-xl text-center">
+        <p className="mb-5 text-2xl font-extrabold">Sign in so we know who to pay.</p>
         <SignIn google={google} onDone={() => make(who.trim())} />
-        <button type="button" className="link-line mt-6 font-bold" onClick={() => { draft.take(); setStep('ask'); }}>Back</button>
+        <button type="button" className="link-line mt-3 py-3 font-bold" onClick={() => { draft.take(); setStep('ask'); }}>Back</button>
       </div>
     );
   }
@@ -130,7 +135,7 @@ export default function SendReferral({ google, site, onDashboard = false }: { go
   return (
     <form
       noValidate
-      className="max-w-xl text-left"
+      className="mx-auto max-w-xl text-center"
       onSubmit={(e) => {
         e.preventDefault();
         if (busy) return;
@@ -138,20 +143,22 @@ export default function SendReferral({ google, site, onDashboard = false }: { go
         void make(who.trim());
       }}
     >
-      <label className="block text-xl font-extrabold" htmlFor="send-who">Who are you sending?</label>
+      <label className="mb-4 block text-2xl font-extrabold md:text-3xl" htmlFor="send-who">Who are you sending?</label>
       <input
         id="send-who"
         autoComplete="off"
+        autoCapitalize="words"
+        enterKeyHint="go"
         maxLength={60}
         value={who}
         onChange={(e) => { setWho(e.target.value); setError(''); }}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? 'send-error' : undefined}
-        className="w-full border-0 border-b-2 border-white/50 bg-transparent px-0 py-3 text-xl font-semibold text-white outline-none transition placeholder-white/60 focus:border-white"
-        placeholder="Mike’s HVAC"
+        className={bigField}
+        placeholder="Name or business"
       />
       {error && <p id="send-error" role="alert" className="mt-4 rounded-lg bg-taam-near-black px-4 py-3 text-sm font-semibold text-white">{error}</p>}
-      <button type="submit" disabled={busy} className="btn btn-solid mt-6 disabled:opacity-60">
+      <button type="submit" disabled={busy} className={`${bigButton} mt-3`}>
         {busy ? 'One second…' : <>Get their booking link <Arrow dir="right" /></>}
       </button>
     </form>

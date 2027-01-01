@@ -45,17 +45,15 @@ export default function ReferPage() {
 
       <section className="tone-orange relative isolate overflow-clip">
         <HalftoneField />
-        <div className="gutter pt-32 pb-20 md:pt-40 md:pb-28">
-          <p className="eyebrow mb-10 md:mb-14">Referral program</p>
-          <div className="grid grid-cols-12 items-end gap-x-6 gap-y-12">
-            <Headline as="h1" immediate text={'Send us\na client.\nGet paid.'} outlineFrom={2} className="col-span-12 text-[14vw] lg:col-span-8 lg:text-[9.4vw]" />
-            <Mascot pose="money-gun" size={520} priority className="mascot-pop col-span-8 col-start-5 h-auto w-full lg:col-span-4 lg:col-start-9" />
+        {/* Phone first: the box sits in the middle of the first screen, and the art stays out of its way. */}
+        <div className="gutter mx-auto grid min-h-svh w-full max-w-xl content-center gap-y-8 pt-24 pb-12 lg:max-w-none lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:pt-28">
+          <div className="flex items-center justify-between gap-3 lg:block">
+            <Headline as="h1" immediate text={'Send us\na client.\nGet paid.'} outlineFrom={2} className="shrink-0 text-[min(11.5vw,4.5rem)] lg:text-[7.6vw]" />
+            <Mascot pose="money-gun" size={520} priority className="mascot-pop h-auto w-[30%] min-w-0 lg:mt-10 lg:w-72" />
           </div>
-          <div id="send" className="mt-12 grid scroll-mt-28 grid-cols-12 gap-x-6 gap-y-10 md:mt-16">
-            <div className="col-span-12 lg:col-span-6">
-              <SendReferral google={googleConfigured()} site={SITE_URL} />
-            </div>
-            <p className="lede col-span-12 max-w-xl lg:col-span-5 lg:col-start-8">20% of their first month. Then 5% every month they stay, for up to 4 more.</p>
+          <div id="send" className="scroll-mt-24">
+            <SendReferral google={googleConfigured()} site={SITE_URL} />
+            <p className="mt-6 text-center text-base font-semibold leading-snug text-balance">You get 20% of their first month. Then 5% every month they stay, for up to 4 more.</p>
           </div>
         </div>
       </section>

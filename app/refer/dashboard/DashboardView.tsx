@@ -116,32 +116,19 @@ export default function DashboardView({ account: me, typedPhone, data, call, boo
   return (
     <>
       <section className="tone-orange">
-        <div className="gutter pt-32 pb-14 md:pt-36">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h1 className="display display-lg">{me.name ? `Hey, ${me.name.split(/\s+/)[0]}.` : 'Welcome.'}</h1>
-            <button
-              type="button"
-              className="link-line font-semibold text-white"
-              onClick={async () => {
-                await post('/api/referrals/logout', {}).catch(() => undefined);
-                router.push(REFERRAL.paths.page);
-                router.refresh();
-              }}
-            >
-              Log out ({me.email})
-            </button>
-          </div>
+        <div className="gutter pt-24 pb-12 md:pt-32 md:pb-16">
+          <h1 className="display display-md break-words text-center">{me.name ? `Hey, ${me.name.split(/\s+/)[0]}.` : 'Welcome.'}</h1>
           {me.status !== 'active' && <p className="mt-8 rounded-2xl bg-taam-near-black px-6 py-4 font-semibold">Your account is paused, so your links are off. Call us at {BUSINESS.phone}.</p>}
+          {me.status === 'active' && (
+            <div className="mt-8">
+              <SendReferral google={google} site={site} onDashboard />
+            </div>
+          )}
           {call && (
-            <p className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 rounded-2xl bg-white px-6 py-4 font-semibold text-taam-near-black">
+            <p className="mx-auto mt-8 flex max-w-xl flex-wrap items-baseline justify-between gap-x-6 gap-y-2 rounded-2xl bg-white px-6 py-4 font-semibold text-taam-near-black">
               <span>Your call with us: <CallTime iso={call.start_at} className="font-extrabold" /></span>
               <Link href={`/c/booking/${call.manage_token}`} className="font-extrabold underline underline-offset-4">Change or cancel</Link>
             </p>
-          )}
-          {me.status === 'active' && (
-            <div className="mt-12">
-              <SendReferral google={google} site={site} onDashboard />
-            </div>
           )}
         </div>
       </section>
@@ -167,7 +154,7 @@ export default function DashboardView({ account: me, typedPhone, data, call, boo
       )}
 
       <section className={listTone}>
-        <div className="gutter grid gap-20 py-16 md:py-24">
+        <div className="gutter grid gap-14 py-12 md:gap-20 md:py-24">
           <dl className="grid grid-cols-1 border-t-2 rule sm:grid-cols-3">
             {money.map((m, i) => (
               <div key={m.label} className="flex items-baseline justify-between gap-4 border-b-2 rule py-5 sm:block sm:border-b-0 sm:py-8">
@@ -239,6 +226,17 @@ export default function DashboardView({ account: me, typedPhone, data, call, boo
               </>
             )}
             Question? Call <a href={BUSINESS.phoneHref} className="text-white underline underline-offset-4">{BUSINESS.phone}</a>.
+            <button
+              type="button"
+              className="mt-4 block py-3 text-left text-white underline underline-offset-4"
+              onClick={async () => {
+                await post('/api/referrals/logout', {}).catch(() => undefined);
+                router.push(REFERRAL.paths.page);
+                router.refresh();
+              }}
+            >
+              Log out ({me.email})
+            </button>
           </p>
         </div>
       </section>
